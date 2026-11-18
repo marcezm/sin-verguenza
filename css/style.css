@@ -1,0 +1,477 @@
+/* =====================================================================
+   style.css · CSS COMPLETO DEL SITIO
+   Índice:  1. Global y componentes  2. HOME  3. ENTREVISTAS  4. COLORES (editables)
+   ===================================================================== */
+/* ===== FUENTES LOCALES ===== (ajusta la carpeta y los nombres si difieren)
+   Ruta asumida: assets/fonts/  ->  desde css/ se escribe ../fonts/ */
+@font-face{font-family:"Alecrim";src:url("../fonts/Alecrim-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"PP Kyoto";src:url("../fonts/PPKyoto-LightItalic.otf") format("opentype");font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter";src:url("../fonts/Inter-Light.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("../fonts/Inter-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+
+/* ############ 1. GLOBAL Y COMPONENTES ############ */
+/* ===== main.css · estilos globales y componentes reutilizables ===== */
+:root{
+  --rojo:var(--paleta-rojo); --rosado:var(--paleta-rosado); --lila:var(--paleta-lila); --lila-claro:var(--paleta-lila-claro);
+  --amarillo:var(--paleta-amarillo); --crema:var(--paleta-crema); --vino:var(--paleta-vino); --negro:var(--paleta-negro); --blanco:var(--paleta-blanco);
+  --sans:"Inter",system-ui,sans-serif;          /* cuerpo: Inter light / bold */
+  --titulos:"Alecrim","Inter",sans-serif;       /* títulos y subtítulos: Alecrim bold */
+  --serif:"PP Kyoto","Times New Roman",serif;   /* frases, citas, bajadas: PP Kyoto light italic */
+  --pad:clamp(16px,4vw,48px); --max:1100px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--vino);background:var(--crema);line-height:1.5;font-size:.75rem;font-weight:300} /* cuerpo 12px */
+b,strong{font-weight:700}
+h1,h2,h3,h4{font-family:var(--titulos);font-weight:700}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lila);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.contenedor{width:min(100%,var(--max));margin-inline:auto;padding-inline:var(--pad)}
+.serif{font-family:var(--serif);font-style:italic}
+
+/* Header */
+/* El sticky va en el contenedor #app-header (su padre es body); si va en .header, su padre mide lo mismo y no se queda fijo */
+#app-header{position:sticky;top:0;z-index:50}
+.header{position:relative;background:var(--crema);border-bottom:1px solid var(--vino)}
+.header__barra{display:flex;justify-content:space-between;align-items:center;height:56px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:.8rem;line-height:1}
+.logo__punto{width:20px;height:20px;border-radius:50%;background:var(--rojo)}
+.logo em{display:block;font-family:var(--serif);color:var(--rojo);font-weight:400;font-size:.95rem}
+.burger{width:40px;height:32px;background:none;border:0;cursor:pointer;display:grid;align-content:center;gap:7px}
+.burger span{display:block;height:2px;background:var(--vino);transition:transform .25s}
+.burger[aria-expanded=true] span:first-child{transform:translateY(4.5px) rotate(20deg)}
+.burger[aria-expanded=true] span:last-child{transform:translateY(-4.5px) rotate(-20deg)}
+.menu{position:fixed;inset:57px 0 0;background:var(--rojo);color:var(--crema);padding:var(--pad);display:none;z-index:40}
+.menu.abierto{display:block}
+.menu ul{list-style:none;padding:0}
+.menu a{display:block;font-family:var(--titulos);font-weight:700;font-size:clamp(2.2rem,8vw,4rem);text-decoration:none;padding:.2em 0;border-bottom:1px solid rgba(255,255,255,.4)}
+.menu a[aria-current=page]{color:var(--amarillo)}
+
+/* Botones */
+.btn{display:inline-block;background:var(--lila);color:var(--vino);border:0;border-radius:99px;padding:.55em 1.3em;font:700 .8rem var(--sans);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--vino);color:var(--lila-claro)}
+.btn--rosado{background:var(--rosado)}
+
+/* Footer */
+.footer{background:var(--rosado);padding:28px 0 40px}
+.footer__top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.9rem;margin-bottom:32px}
+.footer__lema{display:flex;justify-content:space-between;align-items:center;font-family:var(--serif);font-style:italic;font-size:1.5rem;margin-bottom:32px}
+.footer__cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;font-size:.85rem}
+.footer__cols h3{font-size:.85rem;margin-bottom:8px;font-weight:500}
+.footer__cols ul{list-style:none;padding:0}
+@media(min-width:800px){.footer__cols{grid-template-columns:repeat(4,1fr)}}
+
+/* Placeholders de imagen (trama halftone) */
+.ph{--c:var(--rojo);background:radial-gradient(circle,var(--c) 38%,transparent 42%) 0 0/7px 7px,var(--rosado);position:relative;overflow:hidden}
+.ph[data-label]:not([data-label=""])::after{content:attr(data-label);position:absolute;left:8px;bottom:8px;background:var(--crema);color:var(--vino);font-size:.7rem;padding:2px 8px;border-radius:99px}
+.ph--ovalo{border-radius:50%}
+
+/* ############ 2. HOME ############ */
+/* ===== home.css ===== */
+.hero{background:var(--rojo);color:var(--crema);min-height:calc(100svh - 57px);display:grid;grid-template-rows:1fr auto;place-items:center;text-align:center;padding:var(--pad);position:relative}
+.hero__edad{position:absolute;left:var(--pad);top:50%;font-size:.85rem}
+.hero__disco{width:clamp(36px,6vw,64px);aspect-ratio:1;background:var(--blanco);border-radius:50%}
+.hero__scroll{font-size:.9rem;padding-bottom:12px}
+.intro{padding:56px 0 0;text-align:center}
+.intro__imagen{width:min(88%,460px);aspect-ratio:4/5;margin:0 auto}
+.intro__lema{color:var(--rojo);font-size:1.15rem;width:min(100%,460px);margin:40px auto 0;text-align:right}
+.intro__cita{font-family:var(--serif);font-style:italic;font-size:clamp(1.4rem,3.5vw,2rem);line-height:1.2;text-align:left;margin:120px 0 56px;width:min(100%,520px)}
+.intro__cita small{display:block;font:400 .8rem var(--sans);margin-top:8px}
+.banda{height:clamp(80px,14vw,160px);background:var(--lila)}
+.presentacion{padding:12px 0 56px}
+.presentacion__pie{font-family:var(--serif);font-style:italic;font-size:.85rem;margin-bottom:40px}
+.presentacion__texto{color:var(--rojo);width:min(100%,34ch);margin-left:auto;display:grid;gap:16px} /* 34ch: ancho en caracteres, ajustable (30ch más angosto, 40ch más ancho) */
+.presentacion__texto p{text-wrap:pretty}
+@media(min-width:800px){.presentacion__texto{margin-right:12%}}
+.explora{padding:24px 0 72px}
+.explora__titulo{font-size:clamp(2.4rem,7vw,4.5rem);font-weight:500;letter-spacing:-.03em;margin-bottom:16px}
+.explora__modulo{border-top:1px solid var(--vino);padding-top:12px}
+.explora__modulo h3{font-size:1.4rem;line-height:1.2}
+.explora__modulo > p.sub{color:var(--rojo);font-size:.9rem;margin-bottom:12px}
+.tarjetas{display:grid;gap:8px}
+.tarjeta h4{font-size:1.25rem;margin:12px 0 4px}
+.tarjeta p{margin-bottom:12px}
+.tarjeta .ph{aspect-ratio:16/9}
+@media(min-width:800px){.tarjetas{grid-template-columns:1fr 1fr;gap:24px}}
+.seccion-linea{border-top:1px solid var(--vino);padding:24px 0 8px;margin-top:40px}
+.seccion-linea h3{font-size:1.4rem;margin-bottom:8px}
+.seccion-linea .btn{margin-top:24px}
+.lectura{display:grid;grid-template-columns:auto 1fr;gap:16px;margin-top:20px}
+.lectura__tag{color:var(--rojo);font-size:.85rem}
+.lectura h4{color:var(--rojo);text-transform:uppercase;font-size:.95rem;line-height:1.3;margin-bottom:12px}
+
+/* ############ 3. ENTREVISTAS (scrollytelling) ############ */
+/* ===== entrevistas.css · scrollytelling ===== */
+body.scrolly{background:var(--lila-claro)}
+.progreso{position:fixed;top:57px;left:0;height:4px;width:0;background:var(--lila);z-index:60}
+.portada{min-height:90svh;text-align:center;padding:12svh var(--pad) 40px;display:grid;align-content:start;gap:24px}
+.portada__modulo{text-align:left;color:var(--lila);font-size:.9rem}
+.portada h1{font-family:var(--titulos);font-weight:700;color:var(--rojo);font-size:clamp(2.6rem,9vw,6rem);line-height:1.05;margin-top:12svh}
+.portada__autoria{color:var(--lila);font-family:var(--serif);font-style:italic}
+.portada__circulos{display:flex;justify-content:center;gap:16px;margin-top:8svh}
+.portada__circulos .ph{width:clamp(70px,12vw,120px);aspect-ratio:1;border-radius:50%}
+.portada__scroll{color:var(--lila);font-size:.85rem}
+/* .escena = un paso del relato (gancho para sticky/animaciones) */
+.escena{padding:32px var(--pad);position:relative}
+.escena__sticky{position:relative} /* futuro: position:sticky;top:80px */
+.relato{width:min(100%,780px);margin-inline:auto;display:grid;gap:28px}
+.burbuja{padding:18px 20px;border-radius:4px;font-size:.92rem;width:min(88%,420px)}
+.burbuja--lila{background:var(--lila);color:var(--blanco);font-weight:500}
+.burbuja--roja{background:var(--rojo);color:var(--blanco);margin-left:auto;border-radius:14px 14px 0 14px}
+.burbuja--amarilla{background:var(--amarillo);border-radius:14px 14px 14px 0}
+.burbuja--pregunta{background:var(--lila-claro);border:1px solid var(--lila);margin-left:auto;font-style:italic;font-size:.85rem}
+.burbuja--ancha{width:min(100%,520px)}
+.ilustra{display:flex;gap:10px}
+.ilustra .ph{width:clamp(60px,10vw,96px);aspect-ratio:1;border-radius:50%}
+.ilustra .ph:nth-child(2){--c:var(--lila)}
+.mapa{height:clamp(260px,50vw,480px);margin-top:40px;position:relative;background:repeating-linear-gradient(35deg,transparent 0 22px,rgba(232,74,74,.25) 22px 24px),repeating-linear-gradient(-50deg,transparent 0 30px,rgba(232,74,74,.2) 30px 32px),#fbd9df}
+.mapa i{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--rojo);border:2px solid var(--blanco)}
+.mapa__etq{position:absolute;left:12px;bottom:12px;background:var(--crema);font-size:.7rem;padding:2px 8px;border-radius:99px}
+.datos{width:min(100%,780px);margin:48px auto 0}
+.datos .burbuja{width:min(100%,460px)}
+.leyenda{list-style:none;padding:0;margin-top:12px;display:grid;gap:4px;font-size:.9rem}
+.leyenda li::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:10px}
+.puntos{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,3vw,28px);padding:24px 0;max-width:620px;margin-inline:auto}
+.puntos span{aspect-ratio:1;border-radius:50%;background:var(--c,var(--rojo))}
+.stats{background:var(--negro);color:var(--blanco);padding:48px var(--pad) 72px;margin-top:56px}
+.stats__inner{width:min(100%,780px);margin-inline:auto}
+.stats__bar{display:grid;grid-template-columns:110px 1fr 36px;align-items:center;gap:10px;margin:6px 0;font-size:.85rem}
+.stats__bar div{height:12px;border-radius:99px;background:linear-gradient(90deg,var(--rosado) var(--v),rgba(255,255,255,.12) var(--v))}
+.stats__cierre{font-size:1.2rem;margin-top:32px;max-width:520px}
+.cierre{padding:56px var(--pad);text-align:center}
+.cierre .btn{margin:6px}
+
+/* ############ 4. COLORES EDITABLES (se aplican al final para tener prioridad) ############ */
+/* =====================================================================
+   colores.css · COLORES EDITABLES de textos e imágenes
+   Se carga DESPUÉS de main.css y de la hoja de cada página.
+   Para cambiar un color, edita solo el valor de la variable (sección 1).
+   ===================================================================== */
+
+/* ---------- 1. VALORES (edítalos aquí) ---------- */
+:root{
+  /* Paleta base */
+  --paleta-rojo:#F0434A;  --paleta-rosado:#FC90A0; --paleta-lila:#BF6BF5;
+  --paleta-lila-claro:#F0E0FF; --paleta-amarillo:#FAF4BE; --paleta-crema:#F5FFF0;
+  --paleta-vino:#391014;  --paleta-negro:#2a0b0f;  --paleta-blanco:#ffffff;
+
+  /* TEXTOS · globales */
+  --txt-general:var(--paleta-vino);
+  --txt-titulo-explora:var(--paleta-vino);
+  --txt-destacado:var(--paleta-rojo);          /* lema, párrafos rojos, "Investigación" */
+  --txt-cita:var(--paleta-vino);
+  --txt-pie-foto:var(--paleta-vino);
+
+  /* TEXTOS · HOME */
+  --txt-hero:var(--paleta-crema);
+  --txt-footer:var(--paleta-vino);
+
+  /* TEXTOS · ENTREVISTAS */
+  --txt-portada-titulo:var(--paleta-rojo);
+  --txt-portada-secundario:var(--paleta-lila);  /* módulo, autoría, "scrollea" */
+  --txt-burbuja-lila:var(--paleta-blanco);
+  --txt-burbuja-roja:var(--paleta-blanco);
+  --txt-burbuja-amarilla:var(--paleta-vino);
+  --txt-burbuja-pregunta:var(--paleta-vino);
+  --txt-stats:var(--paleta-blanco);
+
+  /* FONDOS de bloques de texto */
+  --fondo-pagina-home:var(--paleta-crema);
+  --fondo-pagina-entrevistas:var(--paleta-lila-claro);
+  --fondo-hero:var(--paleta-rojo);
+  --fondo-banda:var(--paleta-lila);
+  --fondo-footer:var(--paleta-rosado);
+  --fondo-burbuja-lila:var(--paleta-lila);
+  --fondo-burbuja-roja:var(--paleta-rojo);
+  --fondo-burbuja-amarilla:var(--paleta-amarillo);
+  --fondo-stats:var(--paleta-negro);
+
+  /* IMÁGENES placeholder (fondo + color de la trama de puntos) */
+  --img-fondo:var(--paleta-rosado);   --img-trama:var(--paleta-rojo);          /* por defecto */
+  --img-hero-fondo:var(--img-fondo);          --img-hero-trama:var(--img-trama);
+  --img-imaginarios-fondo:var(--img-fondo);   --img-imaginarios-trama:var(--img-trama);
+  --img-escritos-fondo:var(--img-fondo);      --img-escritos-trama:var(--paleta-lila);
+  --img-portada-circulos-fondo:var(--img-fondo); --img-portada-circulos-trama:var(--img-trama);
+  --img-ilustra-fondo:var(--img-fondo);       --img-ilustra-trama:var(--img-trama);
+  --img-ilustra-2-trama:var(--paleta-lila);   /* segundo círculo de cada ilustración */
+  --img-mapa-fondo:#FFD9DF;                   --img-mapa-lineas:rgba(232,74,74,.25);
+  --img-mapa-punto:var(--paleta-rojo);
+
+  /* GRÁFICOS de datos (círculos y barras) */
+  /* Paleta de datos del documento: #391014 #511821 #872930 #E94549 #FC90A0 #FCF97E */
+  --dato-1:#391014; --dato-2:#E94549; --dato-3:#FC90A0; --dato-4:#872930; --dato-5:#FCF97E; --dato-6:#511821;
+  --barra-relleno:#FC90A0; --barra-vacia:rgba(255,255,255,.12);
+}
+
+/* ---------- 2. APLICACIÓN (normalmente no hace falta tocar) ---------- */
+body{color:var(--txt-general);background:var(--fondo-pagina-home)}
+body.scrolly{background:var(--fondo-pagina-entrevistas)}
+
+/* Textos */
+.explora__titulo{color:var(--txt-titulo-explora)}
+.intro__lema,.presentacion__texto,.lectura__tag,.lectura h4{color:var(--txt-destacado)}
+.intro__cita{color:var(--txt-cita)}
+.presentacion__pie{color:var(--txt-pie-foto)}
+.hero{color:var(--txt-hero);background:var(--fondo-hero)}
+.banda{background:var(--fondo-banda)}
+.footer{color:var(--txt-footer);background:var(--fondo-footer)}
+.portada h1{color:var(--txt-portada-titulo)}
+.portada__modulo,.portada__autoria,.portada__scroll{color:var(--txt-portada-secundario)}
+.burbuja--lila{background:var(--fondo-burbuja-lila);color:var(--txt-burbuja-lila)}
+.burbuja--roja{background:var(--fondo-burbuja-roja);color:var(--txt-burbuja-roja)}
+.burbuja--amarilla{background:var(--fondo-burbuja-amarilla);color:var(--txt-burbuja-amarilla)}
+.burbuja--pregunta{color:var(--txt-burbuja-pregunta)}
+.stats{background:var(--fondo-stats);color:var(--txt-stats)}
+.stats__bar div{background:linear-gradient(90deg,var(--barra-relleno) var(--v),var(--barra-vacia) var(--v))}
+
+/* Imágenes placeholder: cada una lee sus variables (--ph-fondo / --ph-trama) */
+.ph{background:radial-gradient(circle,var(--ph-trama,var(--img-trama)) 38%,transparent 42%) 0 0/7px 7px,var(--ph-fondo,var(--img-fondo))}
+.intro__imagen{--ph-fondo:var(--img-hero-fondo);--ph-trama:var(--img-hero-trama)}
+.tarjeta:nth-child(1) .ph{--ph-fondo:var(--img-imaginarios-fondo);--ph-trama:var(--img-imaginarios-trama)}
+.tarjeta:nth-child(2) .ph{--ph-fondo:var(--img-escritos-fondo);--ph-trama:var(--img-escritos-trama)}
+.portada__circulos .ph{--ph-fondo:var(--img-portada-circulos-fondo);--ph-trama:var(--img-portada-circulos-trama)}
+.ilustra .ph{--ph-fondo:var(--img-ilustra-fondo);--ph-trama:var(--img-ilustra-trama)}
+.ilustra .ph:nth-child(2){--ph-trama:var(--img-ilustra-2-trama)}
+.mapa{background:repeating-linear-gradient(35deg,transparent 0 22px,var(--img-mapa-lineas) 22px 24px),repeating-linear-gradient(-50deg,transparent 0 30px,var(--img-mapa-lineas) 30px 32px),var(--img-mapa-fondo)}
+.mapa i{background:var(--img-mapa-punto)}
+
+/* Ajustes para versión mobile */
+@media (max-width: 768px) {
+  .intro__lema { width: 100%; font-size: 1.05rem; }
+}
+
+
+/* ############ 5. ENTREVISTAS · BURBUJAS QUE APARECEN AL HACER SCROLL ############ */
+/* Solo se ocultan si JS está activo (clase .js en <html>), así sin JS todo se ve igual. */
+.js .burbuja,.js .ilustra{
+  opacity:0; transform:translateY(28px) scale(.94);
+  transition:opacity .5s ease, transform .55s cubic-bezier(.2,.9,.3,1.25);
+  transition-delay:var(--retraso,0ms);
+}
+.js .burbuja--roja,.js .burbuja--pregunta{transform-origin:100% 100%}   /* sale desde la derecha */
+.js .burbuja--lila,.js .burbuja--amarilla{transform-origin:0 100%}      /* sale desde la izquierda */
+.js .burbuja.es-visible,.js .ilustra.es-visible{opacity:1; transform:none}
+@media (prefers-reduced-motion:reduce){
+  .js .burbuja,.js .ilustra{opacity:1; transform:none; transition:none}
+}
+
+
+/* ############ 6. ESCRITOS (lista de textos) ############ */
+body.pagina-escritos{background:color-mix(in srgb,var(--lila-claro) 40%,white)}
+.escritos-portada{padding:48px 0 56px}
+.escritos-portada__titulo{color:var(--rojo);font-size:clamp(2.6rem,9vw,5.5rem);line-height:1.02;letter-spacing:-.02em}
+.escritos-portada__modulo{color:var(--rojo);opacity:.8;margin-top:6px}
+.escritos-portada__imagen{width:min(46%,260px);aspect-ratio:3/2;margin:40px 0 0 min(24%,200px)}
+.escritos-portada__pregunta{font-family:var(--serif);font-style:italic;color:var(--rojo);font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.2;max-width:520px;margin:72px 0 0 min(22%,160px)}
+.escritos-portada__invitacion{max-width:440px;margin:64px 0 0 min(22%,160px);font-size:1rem}
+.escritos-portada__invitacion .btn{margin-top:28px}
+.escritos-lista{padding-bottom:48px}
+.escrito{border-top:1px solid var(--vino);padding:20px 0 28px;max-width:820px;margin-inline:auto}
+.escrito__cabeza{display:grid;grid-template-columns:1fr minmax(70px,22%);gap:16px;align-items:start}
+.escrito__titulo{font-size:clamp(1.3rem,3.2vw,1.8rem);line-height:1.15;color:var(--vino)}
+.escrito__miniatura{aspect-ratio:4/3}
+.escrito__autoria{font-family:var(--serif);font-style:italic;color:var(--rojo);font-size:1.15rem;margin:8px 0 28px}
+.escrito__resumen-titulo{font-family:var(--sans);font-weight:700;font-size:1rem}
+.escrito__resumen{font-size:.95rem;max-width:56ch;margin-top:4px}
+.escrito__pie{display:flex;justify-content:space-between;align-items:center;margin-top:24px}
+.escrito__tiempo{display:flex;align-items:center;gap:10px}
+
+
+/* ############ 7. HOME · HERO CON REVELADO AL SCROLL ############ */
+/* Foto de fondo del hero: guarda tu imagen en assets/images/hero-zapatos.jpg (o cambia esta ruta).
+   Mientras no exista, se ve una trama de puntos temporal. */
+:root{--hero-foto:url("../assets/images/hero-zapatos.jpg")}
+html:not(.js) .hero{height:auto;min-height:calc(100svh - 57px)}
+.hero{display:block;height:300svh;min-height:0;padding:0;text-align:left} /* alto = recorrido del scroll */
+.hero__escenario{position:sticky;top:57px;height:calc(100svh - 57px);overflow:hidden;display:grid;place-items:end center;padding:var(--pad)}
+.hero__revelado{position:absolute;inset:0;background:var(--paleta-blanco);clip-path:circle(var(--r,32px) at 50% 50%)}
+.hero__revelado::before{content:"";position:absolute;inset:0;opacity:var(--foto,0);
+  background:var(--hero-foto) center/cover no-repeat,
+             radial-gradient(circle,var(--img-trama) 38%,transparent 42%) 0 0/7px 7px var(--img-fondo)}
+.hero__edad,.hero__scroll{position:relative;opacity:var(--texto,1)}
+.hero__edad{position:absolute;left:var(--pad);top:50%}
+.hero__scroll{text-align:center;padding-bottom:12px}
+
+
+/* ############ 8. AJUSTES: HERO A PANTALLA COMPLETA Y HEADER ANCHO ############ */
+/* El revelado debe ocupar todo el escenario. Dentro de un grid con place-items,
+   un elemento absoluto se encogía a su contenido y dejaba márgenes rojos a los lados. */
+.hero__revelado{width:100%;height:100%;place-self:stretch}
+
+/* Header a todo el ancho: logo y menú hamburguesa hacia los costados (en vez de ir dentro de los 1100px centrados) */
+.header .contenedor{width:100%;max-width:none}
+
+
+/* ############ 9. HERO: ESCENARIO SIN GRID (evita márgenes en el revelado) ############ */
+/* Se quita el grid del escenario: todo se posiciona de forma explícita contra sus 4 bordes. */
+.hero__escenario{display:block;padding:0;position:sticky}
+.hero__revelado{position:absolute;top:0;right:0;bottom:0;left:0;width:auto;height:auto}
+.hero__edad{position:absolute;left:var(--pad);top:50%}
+.hero__scroll{position:absolute;left:0;right:0;bottom:12px;padding:0}
+
+/* CAUSA DE LOS MÁRGENES: .hero heredaba place-items:center de la versión anterior y encogía el escenario a 0 de ancho. */
+.hero{place-items:normal;grid-template-rows:none}
+.hero__escenario{width:100%}
+
+
+/* ############ 10. ENTREVISTAS · NUEVO DISEÑO (fondo rojo, textos sobre imágenes fijas) ############ */
+body.scrolly{background:var(--paleta-rojo);color:var(--paleta-blanco)}
+.progreso{background:var(--paleta-lila)}
+/* Apertura con círculos */
+.ent-apertura{position:relative;overflow:hidden}
+.ent-puntos span{position:absolute;width:clamp(22px,5vw,36px);aspect-ratio:1;will-change:transform}
+.ent-portada{position:relative;min-height:calc(100svh - 57px);display:grid;grid-template-rows:auto 1fr auto;padding:32px var(--pad) 28px;text-align:center}
+.ent-modulo{text-align:left;opacity:.85}
+.ent-portada h1{align-self:center;font-size:clamp(2.2rem,8vw,4.5rem);line-height:1.08}
+.ent-scroll{opacity:.9}
+.ent-intro{position:relative;padding:12svh var(--pad) 22svh;max-width:760px;margin-inline:auto;display:grid;gap:14px;font-size:.95rem}
+/* Escenas */
+.ent-escena{position:relative}
+.ent-fondo{position:sticky;top:57px;height:calc(100svh - 57px);z-index:0;pointer-events:none;max-width:760px;margin-inline:auto}
+.ent-flujo{position:relative;z-index:1;max-width:760px;margin:calc(-100svh + 57px) auto 0;padding:34svh var(--pad) 40svh;display:grid;gap:30svh}
+.ent-escena--libre .ent-flujo{margin-top:0;padding-top:8svh;gap:16svh}
+/* Imágenes fijas (trama halftone blanca) */
+.ent-img{position:absolute;width:48%;aspect-ratio:16/10;top:14%;background:radial-gradient(circle,rgba(255,255,255,.55) 38%,transparent 42%) 0 0/6px 6px,rgba(255,255,255,.12)}
+.ent-img--der{right:var(--pad)} .ent-img--izq{left:var(--pad);top:30%}
+.ent-circulo{position:absolute;left:18%;right:18%;top:10%;aspect-ratio:1;border:1px solid rgba(255,255,255,.85);border-radius:50%}
+.ent-mapa{position:absolute;inset:0;opacity:.5;
+  background:repeating-linear-gradient(35deg,transparent 0 26px,rgba(255,255,255,.55) 26px 27px),repeating-linear-gradient(-55deg,transparent 0 34px,rgba(255,255,255,.4) 34px 35px)}
+/* Bloques de texto: línea fina con "^" arriba */
+.ent-msg{position:relative;padding-top:24px;font-size:.92rem;line-height:1.35;color:rgba(255,255,255,.9)}
+.ent-msg::before{content:"";position:absolute;left:0;right:0;top:14px;height:1px;background:rgba(255,255,255,.85);transform-origin:left;transition:transform .7s ease .1s}
+.ent-msg::after{content:"";position:absolute;left:10px;top:9px;width:10px;height:10px;border-left:1px solid #fff;border-top:1px solid #fff;transform:rotate(45deg);background:var(--paleta-rojo)}
+.ent-msg--e{width:min(68%,320px);margin-right:auto}
+.ent-msg--p{width:min(58%,270px);margin-left:auto}
+.ent-msg b,.ent-nar,.ent-dato p{font-weight:700;color:#fff}
+.ent-nar{width:min(78%,420px);margin-left:14%;font-size:1rem;line-height:1.35}
+.ent-cita{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.15;margin:8svh 0 0 12%;width:min(82%,520px)}
+.ent-dato{margin-left:8%;font-size:1rem}
+.ent-dato ul{list-style:none;padding:0;margin:10px 0 0 14%}
+/* Aparición uno a uno */
+.js .ent-msg,.js .ent-nar,.js .ent-cita,.js .ent-dato{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+.js .ent-msg::before{transform:scaleX(0)}
+.js .es-visible{opacity:1!important;transform:none!important}
+.js .ent-msg.es-visible::before{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){.js .ent-msg,.js .ent-nar,.js .ent-cita,.js .ent-dato{opacity:1;transform:none;transition:none}.js .ent-msg::before{transform:none}}
+.header{color:var(--paleta-vino)} /* el header conserva su color aunque el fondo de la página sea rojo */
+
+
+/* ############ 11. ENTREVISTAS · IMÁGENES MÁS FIJAS Y CÍRCULOS CON MÁS MOVIMIENTO ############ */
+/* La imagen queda fija a media pantalla durante toda la escena y los textos la cruzan por encima */
+.ent-img{top:24%;width:56%}
+.ent-img--izq{top:24%}
+.ent-escena:not(.ent-escena--libre) .ent-flujo{padding-top:30svh;padding-bottom:70svh;gap:34svh}
+/* Círculos: cada uno es un contenedor (parallax con JS) con un círculo interno que flota solo */
+.ent-puntos span{background:none}
+.ent-puntos i{display:block;width:100%;height:100%;border-radius:50%;background:var(--paleta-blanco);
+  animation:flotar var(--dur,7s) ease-in-out var(--ret,0s) infinite alternate}
+@keyframes flotar{from{transform:translate(0,0) scale(1)}to{transform:translate(var(--dx,14px),var(--dy,-22px)) scale(var(--esc,1.15))}}
+@media(prefers-reduced-motion:reduce){.ent-puntos i{animation:none}}
+
+
+/* ############ 12. ENTREVISTAS · ESCENA DEL CÍRCULO (info que aparece sin pasar por encima) Y MAPA ############ */
+/* Escena fija: alto = recorrido del scroll (1 pantalla por paso). El JS marca .activo en el paso actual. */
+.ent-pin{position:relative;height:420svh}
+.ent-pin__escenario{position:sticky;top:57px;height:calc(100svh - 57px);display:grid;grid-template-rows:auto 1fr;gap:5svh;padding:6svh var(--pad) 4svh;max-width:760px;margin-inline:auto}
+.ent-pin .ent-circulo{position:relative;left:auto;right:auto;top:auto;width:min(58vw,260px);margin-inline:auto}
+.ent-pasos{display:grid;align-content:start}
+.ent-paso{grid-area:1/1;opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;pointer-events:none}
+.ent-paso.activo{opacity:1;transform:none}
+.ent-paso--cita{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(1.6rem,5.5vw,2.4rem);line-height:1.15;margin-left:8%}
+.ent-paso--texto{font-size:1rem;line-height:1.4;display:grid;gap:14px;max-width:440px;margin-inline:auto}
+.ent-paso--fuerte{font-weight:700;font-size:1.1rem}
+html:not(.js) .ent-pin{height:auto}
+html:not(.js) .ent-pin__escenario{position:static;height:auto}
+html:not(.js) .ent-paso{grid-area:auto;opacity:1;transform:none}
+/* Mapa: contornos blancos finos; las zonas se marcan en blanco al aparecer cada sector */
+.ent-escena--mapa .ent-fondo{max-width:none}
+.ent-mapa-svg{position:absolute;inset:0;width:100%;height:100%}
+.ent-zona{fill:#fff;fill-opacity:0;stroke:rgba(255,255,255,.55);stroke-width:1;transition:fill-opacity .8s ease,stroke .8s ease}
+.ent-zona.activa{fill-opacity:var(--mapa-marca,.5);stroke:#fff;stroke-width:2}  /* --mapa-marca: sube a .9 para blanco casi sólido (el texto blanco encima se leerá peor) */
+.ent-escena--mapa .ent-flujo{gap:30svh;padding-top:30svh;padding-bottom:40svh}
+.ent-escena--mapa .ent-dato,.ent-escena--mapa .ent-nar{text-shadow:0 0 8px var(--paleta-rojo),0 0 2px var(--paleta-rojo)}
+.ent-lista-paso li{margin-bottom:26svh}
+.ent-lista-paso li:last-child{margin-bottom:0}
+.js .ent-lista-paso li{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+
+
+/* ############ 13. ENTREVISTAS · MAPA NUEVO, LISTA DE SECTORES JUNTA Y CÍRCULOS MÁS VIVOS ############ */
+.ent-zona{stroke:rgba(255,255,255,.6);stroke-width:.8;stroke-linejoin:round}
+.ent-zona.activa{stroke-width:1.6}
+.ent-contorno{fill:none;stroke:rgba(255,255,255,.9);stroke-width:1.2}
+.ent-rio{fill:none;stroke:rgba(255,255,255,.45);stroke-width:2;stroke-linecap:round}
+/* La lista de sectores va junta; el scroll va iluminando cada sector (y su zona) en orden */
+.ent-lista-paso li{margin:0;opacity:.55;transform:none;transition:opacity .4s ease}
+.js .ent-lista-paso li{opacity:.55;transform:none}
+.ent-lista-paso li.activa{opacity:1;font-weight:700}
+.ent-lista-paso li:last-child{margin:0}
+/* Círculos del inicio: recorridos más amplios y rápidos */
+.ent-puntos i{animation-duration:var(--dur,5s)}
+
+
+/* ############ 14. ENTREVISTAS · MAPA SOLO LÍNEAS Y CÍRCULOS DEL INICIO ############ */
+.ent-zona{vector-effect:non-scaling-stroke;stroke:rgba(255,255,255,.85);stroke-width:1;stroke-linejoin:round}
+.ent-zona.activa{stroke:#fff;stroke-width:2}
+/* Círculos: solo en la portada (no bajan hasta la introducción) y por DEBAJO de los textos */
+.ent-puntos{position:absolute;left:0;right:0;top:0;height:calc(100svh - 57px + 10svh);z-index:0;pointer-events:none}
+.ent-portada,.ent-intro{position:relative;z-index:1}
+.ent-portada h1,.ent-modulo,.ent-scroll,.ent-intro p{text-shadow:0 0 6px var(--paleta-rojo),0 0 12px var(--paleta-rojo)} /* legible cuando un círculo blanco pasa por detrás */
+
+
+/* ############ 15. LOGO (SVG) ############ */
+/* Archivos: assets/images/logo-rojo.svg (header y footer) · logo-blanco.svg (para fondos rojos u oscuros) */
+.logo img{display:block;height:34px;width:auto}
+.footer .logo img{height:44px}
+
+/* ############ 16. ENTREVISTAS · GRILLA DE TEXTO (wireframe móvil, con margen lateral) ############ */
+/* Cada bloque se ubica con margin-left + width, en % del ancho útil (pantalla menos el margen --pad).
+   No se cambia display ni grid-template de .ent-flujo / .ent-pasos / .ent-pin__escenario,
+   y no se usa column-gap (el atajo gap:__svh de las escenas también lo afecta).
+   El margen lateral es --pad (16px en móvil). Para más margen, súbelo en :root de la sección 1.
+   Para mover un bloque, cambia su variable. */
+:root{
+  --g-izq:0%;          /* borde izquierdo de respuestas e introducción (pegado al margen)   */
+  --g-col:46%;         /* ancho de respuestas y preguntas                                    */
+  --g-der:54%;         /* borde izquierdo de las preguntas (llegan hasta el margen derecho)  */
+  --g-intro:49%;       /* ancho del texto de introducción                                    */
+  --g-nar-1:8.8%;      /* narración "Luego de una extendida..."                              */
+  --g-nar-2:20.8%;     /* narración "Esta primera conversación..."                           */
+  --g-nar-3:34.8%;     /* narración "Las 45 personas..."                                     */
+  --g-cita:19.5%;      /* borde izquierdo del círculo y de la cita                           */
+  --g-texto:3.8%;      /* borde izquierdo de los textos bajo el círculo                      */
+  --g-dato:7.7%;       /* borde izquierdo de "según el sector" y "su edad"                   */
+}
+
+/* Margen lateral: el mismo --pad del resto del sitio */
+.ent-intro,
+.ent-flujo,
+.ent-pin__escenario{padding-inline:var(--pad)}
+
+/* Introducción */
+.ent-intro p{width:var(--g-intro);margin-left:var(--g-izq)}
+
+/* Preguntas (derecha) y respuestas (izquierda) */
+.ent-msg--e{width:var(--g-col);margin:0 0 0 var(--g-izq)}
+.ent-msg--p{width:var(--g-col);margin:0 0 0 var(--g-der)}
+
+/* Narración: tres sangrías escalonadas, como en el wireframe */
+.ent-escena--libre .ent-nar:first-child{width:82%;margin-left:var(--g-nar-1)}
+.ent-escena--libre .ent-nar:last-child{width:70%;margin-left:var(--g-nar-2)}
+.ent-escena--mapa .ent-nar{width:59%;margin-left:var(--g-nar-3)}
+
+/* Escena del círculo: círculo y cita comparten el mismo borde izquierdo */
+.ent-pin .ent-circulo{width:min(70%,300px);margin:0 0 0 var(--g-cita)}
+.ent-paso--cita{width:74%;margin-left:var(--g-cita)}
+.ent-paso--texto{width:72%;max-width:480px;margin:0 0 0 var(--g-texto)}
+
+/* Datos (sector y edad): título y lista sangrada */
+.ent-dato{width:67%;margin-left:var(--g-dato)}
+.ent-dato ul{margin:10px 0 0 36px}
+
+/* OPCIONAL · el wireframe usa letra más chica en respuestas, preguntas y textos del círculo (~12px).
+   Descomenta si quieres igualarlo; se dejó apagado porque cambia el tamaño de letra, no la grilla.
+.ent-msg{font-size:.75rem}
+.ent-paso--texto{font-size:.82rem;line-height:1.5}
+*/
