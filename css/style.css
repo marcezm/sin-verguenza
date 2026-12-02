@@ -475,3 +475,30 @@ html:not(.js) .ent-paso{grid-area:auto;opacity:1;transform:none}
 .ent-msg{font-size:.75rem}
 .ent-paso--texto{font-size:.82rem;line-height:1.5}
 */
+
+/* ############ 17. HOME · HERO: RESPUESTAS COMO CÍRCULOS ROJOS (reemplaza la foto de los tacos) ############ */
+/* Cada respuesta registrada = un círculo rojo con su etiqueta, superpuestos y moviéndose despacio.
+   Se quita la foto de fondo; el círculo blanco que crece ahora revela este campo de círculos. */
+.hero__revelado::before{content:none}
+/* Los círculos ya se ven desde el inicio, dentro del círculo blanco; al crecer, revela más */
+.hero__respuestas{position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden}
+/* La pregunta, centrada y por encima de los círculos.
+   --pregunta (0→1, lo mueve el JS): invisible al inicio, aparece cuando el círculo se abre */
+.hero__pregunta{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;
+  width:min(86%,520px);text-align:center;margin:0;pointer-events:none;
+  font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(1.5rem,5vw,2.6rem);line-height:1.15;
+  color:var(--paleta-vino);opacity:var(--pregunta,0);
+  text-shadow:0 0 10px var(--paleta-blanco),0 0 22px var(--paleta-blanco)}
+.resp{position:absolute;display:block;width:var(--tam,26px);height:var(--tam,26px);
+  animation:deriva var(--dur,32s) ease-in-out var(--ret,0s) infinite alternate;will-change:transform}
+.resp i{display:block;width:100%;height:100%;border-radius:50%;background:var(--paleta-rojo)}
+.resp em{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;
+  font-style:normal;font-weight:300;font-size:.8rem;line-height:1;color:var(--paleta-rojo);pointer-events:none}
+/* la etiqueta se desplaza un poco respecto al círculo, como en la referencia */
+.resp:nth-child(3n) em{transform:translate(-20%,-170%)}
+.resp:nth-child(3n+1) em{transform:translate(-80%,40%)}
+@keyframes deriva{from{transform:translate(0,0)}to{transform:translate(var(--dx,40px),var(--dy,-40px))}}
+/* una respuesta recién registrada aparece creciendo */
+.resp--nueva i{animation:nace .9s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes nace{from{transform:scale(0)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.resp,.resp--nueva i{animation:none}}
