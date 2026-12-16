@@ -1,0 +1,45 @@
+/* Glosario según wireframe móvil. Se carga DESPUÉS de style.css y escritos-final.css
+   (el pie de página .pie se define en escritos-final.css) */
+body.pagina-glosario{background:#fff}
+.pagina-glosario .header{border:0;background:#fff}
+.pagina-glosario main{max-width:600px;margin:0 auto;--u:min(1vw,6px)}
+
+/* Título y bajada */
+.glo-portada{padding:calc(var(--u)*25) 6.5% 0}
+.glo-portada h1{font-family:var(--sans);font-weight:300;color:var(--paleta-rojo);font-size:calc(var(--u)*9);line-height:1.02;letter-spacing:-.01em}
+.glo-sub{font-size:calc(var(--u)*3.4);line-height:1.3;color:var(--paleta-negro);margin-top:calc(var(--u)*.6);padding-left:.4%}
+
+/* Recuadro con los conceptos (posiciones en % del recuadro: --x / --y = centro del punto) */
+.glo-campo{position:relative;aspect-ratio:880/980;margin:calc(var(--u)*5) 0 calc(var(--u)*12)}
+.glo-punto{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,calc(var(--u)*-1.6));
+  display:grid;justify-items:center;gap:calc(var(--u)*1.2);background:none;border:0;padding:calc(var(--u)*1.5);margin:calc(var(--u)*-1.5);cursor:pointer;
+  color:var(--paleta-rojo);font:inherit;white-space:nowrap}
+.glo-punto__dot{display:block;width:calc(var(--u)*3.1);height:calc(var(--u)*3.1);border-radius:50%;background:var(--paleta-rojo);transition:transform .25s ease,background .25s ease}
+.glo-punto__txt{font-family:var(--serif);font-style:italic;font-size:calc(var(--u)*4.2);line-height:1.1;transition:opacity .25s ease}
+.glo-punto:hover .glo-punto__dot{transform:scale(1.35)}
+.glo-punto:focus-visible{outline:2px solid var(--paleta-lila);outline-offset:2px;border-radius:12px}
+/* etiqueta a la derecha del punto */
+.glo-punto--der{transform:translate(calc(var(--u)*-1.6),-50%);grid-auto-flow:column;justify-items:start;align-items:center;gap:calc(var(--u)*2.5)}
+
+/* Con un concepto abierto: el elegido se llena de vino y el resto baja de intensidad */
+.glo-campo.hay-activo .glo-punto{opacity:.35}
+.glo-campo.hay-activo .glo-punto.activo{opacity:1}
+.glo-punto.activo .glo-punto__dot{background:var(--paleta-vino);transform:scale(1.35)}
+.glo-punto.activo .glo-punto__txt{color:var(--paleta-vino)}
+
+/* Definiciones: con JS quedan ocultas (se muestran en el panel); sin JS se leen una bajo otra */
+.glo-defs{padding:0 6.5% 48px;display:grid;gap:24px;font-size:.85rem;color:var(--paleta-negro)}
+.glo-def h2{font-family:var(--serif);font-style:italic;font-weight:300;color:var(--paleta-rojo);font-size:1.5rem;margin-bottom:6px}
+.js .glo-defs{display:none}
+
+/* Panel inferior con la definición */
+.glo-panel{position:fixed;left:0;right:0;bottom:0;z-index:45;max-width:600px;margin:0 auto;
+  background:var(--paleta-lila-claro);color:var(--paleta-vino);border-top:1px solid var(--paleta-vino);
+  padding:20px 6.5% calc(28px + env(safe-area-inset-bottom));max-height:60svh;overflow:auto;
+  animation:glo-sube .3s ease}
+.glo-panel[hidden]{display:none}
+.glo-panel__cerrar{display:block;margin:0 0 12px auto;background:none;border:0;font:300 .75rem var(--sans);color:var(--paleta-vino);cursor:pointer;padding:4px 0}
+.glo-panel h2{font-family:var(--serif);font-style:italic;font-weight:300;color:var(--paleta-rojo);font-size:clamp(1.6rem,6vw,2rem);line-height:1.1;margin-bottom:10px}
+.glo-panel p{font-size:.9rem;line-height:1.45}
+@keyframes glo-sube{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.glo-panel{animation:none}.glo-punto__dot,.glo-punto__txt{transition:none}}

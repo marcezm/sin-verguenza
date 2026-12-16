@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¿Quién vende y quién compra? Entrevistas callejeras, volumen 01 — [SIN]VERGÜENZAS</title>
+  <meta name="description" content="¿Quién vende y quién compra? Entrevistas callejeras, volumen 01. Relato interactivo del proyecto [SIN]VERGÜENZAS.">
+
+  <!-- Tipografías del proyecto -->
+  <link rel="preload" href="assets/fonts/Alecrim-Light.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/PPKyoto-LightItalic.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="ec-demo">
+<!--
+  CÓMO ESTÁ CONSTRUIDO (más detalle en README.md)
+    .ec               raíz del módulo: todo el CSS y el JS vive dentro de ella
+    .ec-escena        sección con el recorrido de scroll (su duración está en styles.css)
+    .ec-escenario     lo que queda anclado a la pantalla mientras se transforma
+    .ec-composicion   columna de 390 px donde se ubican los elementos
+  Los momentos de cada animación están en script.js, en AJUSTES.
+  Sin JavaScript o con "reducir movimiento" se ve la versión estática: los mismos
+  contenidos, uno debajo del otro, como en el wireframe.
+-->
+<div class="ec" id="ec">
+  <!-- Activa el modo animado antes de pintar. La misma condición está en script.js -->
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce), (max-height: 460px)').matches) {
+      document.currentScript.parentElement.classList.add('ec--animado');
+    }
+  </script>
+
+  <!-- ============ CABECERA Y BARRA DE PROGRESO ============ -->
+  <header class="ec-cabecera">
+    <div class="ec-columna">
+      <a class="ec-cabecera__logo" href="../../index.html" aria-label="Ir al inicio"><img src="assets/general/logo%20rojo.svg" width="495" height="140" alt="[SIN]VERGÜENZAS"></a>
+      <div class="ec-progreso" aria-hidden="true"><div class="ec-progreso__relleno" id="ec-progreso"></div></div>
+    </div>
+  </header>
+
+  <main>
+  <article class="ec-relato" id="ec-relato">
+
+    <!-- FONDO COMÚN: rojo → semitonos → gris. Permanece detrás de todas las escenas -->
+    <div class="ec-fondo" aria-hidden="true"><canvas class="ec-fondo__trama" id="ec-trama"></canvas></div>
+
+    <!-- ============ ESCENA 01 — PREGUNTAS INICIALES ============ -->
+    <section class="ec-escena ec-e01 ec-rojo" id="ec-e01" aria-label="Preguntas iniciales">
+      <div class="ec-escenario">
+        <div class="ec-composicion ec-e01__portada" id="ec-e01-portada">
+          <p class="ec-secundario ec-e01__modulo">Imaginarios callejeros.<br>Módulo 01</p>
+          <h1 class="ec-titulo">¿Quién <em>«compra»</em><br>y quién <em>«vende»</em>?</h1>
+          <p class="ec-secundario ec-e01__instruccion" id="ec-e01-instruccion"><span aria-hidden="true">↓</span> Scrollea para leer <span aria-hidden="true">↓</span></p>
+        </div>
+        <div class="ec-composicion ec-e01__preguntas" id="ec-e01-preguntas">
+          <div id="ec-e01-pregunta-1">
+            <p class="ec-texto"><strong>Al escuchar el término «prostitución»:</strong></p>
+            <p class="ec-pregunta">¿Qué tipo de personas crees que «vende» estos servicios? ¿Y qué tipo de personas crees que los «compra»?</p>
+          </div>
+          <p class="ec-pregunta" id="ec-e01-pregunta-2">¿Por como es la sociedad chilena, crees que funcionaría un Nightclub para lesbianas?</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ESCENA 02 — SALIR A PREGUNTAR ============ -->
+    <section class="ec-escena ec-e02 ec-rojo" id="ec-e02" aria-label="Salir a preguntar">
+      <div class="ec-escenario">
+        <div class="ec-composicion ec-e02__mapa" id="ec-e02-mapa">
+          <img class="ec-pieza" id="ec-e02-contorno" src="assets/mapa%20contorno.svg" width="738" height="530" alt="Mapa de contornos de las comunas de Santiago." style="--x:-161; --y:0; --w:738.5">
+          <!-- 45 puntos = 45 personas entrevistadas. Aquí está su posición FINAL (px de la mesa).
+               11 + 11 + 11 + 12: agrupación gráfica aproximada, NO es un desglose por comuna -->
+          <svg class="ec-e02__puntos" id="ec-e02-puntos" viewBox="0 0 390 590" role="img" aria-label="Cuarenta y cinco puntos blancos, uno por cada persona entrevistada, reunidos en cuatro sectores del mapa. La ubicación es una aproximación gráfica.">
+            <circle cx="264.9" cy="146.5" r="3.8"/><circle cx="243" cy="154.4" r="3.8"/><circle cx="265.7" cy="158" r="3.8"/><circle cx="279.9" cy="160.4" r="3.8"/><circle cx="246.6" cy="162.8" r="3.8"/><circle cx="257.5" cy="164" r="3.8"/><circle cx="269.5" cy="167.6" r="3.8"/><circle cx="281.4" cy="179" r="3.8"/><circle cx="261.2" cy="182.9" r="3.8"/><circle cx="252.6" cy="186.9" r="3.8"/><circle cx="272" cy="176" r="3.8"/>
+            <circle cx="81" cy="300" r="3.8"/><circle cx="72.5" cy="302.8" r="3.8"/><circle cx="89.5" cy="304.7" r="3.8"/><circle cx="66.9" cy="309.9" r="3.8"/><circle cx="74.7" cy="314" r="3.8"/><circle cx="81.7" cy="308.8" r="3.8"/><circle cx="88" cy="315" r="3.8"/><circle cx="72.6" cy="322.6" r="3.8"/><circle cx="81.7" cy="321.1" r="3.8"/><circle cx="91.3" cy="323.1" r="3.8"/><circle cx="96.6" cy="313.3" r="3.8"/>
+            <circle cx="117.8" cy="301.3" r="3.8"/><circle cx="133.7" cy="303.3" r="3.8"/><circle cx="145" cy="306.7" r="3.8"/><circle cx="124" cy="309.3" r="3.8"/><circle cx="132.4" cy="312" r="3.8"/><circle cx="112.2" cy="313" r="3.8"/><circle cx="139" cy="317.8" r="3.8"/><circle cx="147.7" cy="316.7" r="3.8"/><circle cx="126.8" cy="322.8" r="3.8"/><circle cx="138.9" cy="327.6" r="3.8"/><circle cx="119.4" cy="318" r="3.8"/>
+            <circle cx="125.4" cy="399.9" r="3.8"/><circle cx="115.1" cy="400.5" r="3.8"/><circle cx="117.5" cy="409" r="3.8"/><circle cx="126.7" cy="408.6" r="3.8"/><circle cx="122.1" cy="416.5" r="3.8"/><circle cx="113.3" cy="416.9" r="3.8"/><circle cx="111.2" cy="425.5" r="3.8"/><circle cx="120" cy="425.1" r="3.8"/><circle cx="128.9" cy="425.3" r="3.8"/><circle cx="122.4" cy="433.5" r="3.8"/><circle cx="130.9" cy="416.6" r="3.8"/><circle cx="113.6" cy="434" r="3.8"/>
+          </svg>
+          <p class="ec-texto ec-e02__salida" id="ec-e02-salida">Con estas dos preguntas salimos a las calles de Santiago, sin saber muy bien hacia dónde nos llevarían las conversaciones.</p>
+          <p class="ec-texto ec-e02__intencion" id="ec-e02-intencion">La intención fue abrir un espacio de conversación para explorar y compartir imaginarios, sin juicios.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ESCENA 03 — PREGUNTA DE TRANSICIÓN ============ -->
+    <section class="ec-escena ec-e03 ec-rojo" id="ec-e03" aria-label="Pregunta de transición">
+      <div class="ec-escenario">
+        <div class="ec-composicion">
+          <p class="ec-pregunta ec-e03__pregunta" id="ec-e03-pregunta">¿Qué certezas, dudas y contradicciones emergen al imaginar y conversar sobre escenarios poco habituales?</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Las escenas 04 y 05 comparten la ilustración, anclada detrás de los textos -->
+    <div class="ec-entrevista ec-rojo" id="ec-entrevista">
+      <div class="ec-ilustracion">
+        <div class="ec-ilustracion__banca" id="ec-ilustracion" role="img" aria-label="Entrevistadora y entrevistado sentados de espaldas en una banca. Ella le acerca un micrófono; la identidad de él está cubierta por una silueta blanca.">
+          <img class="ec-ilustracion__base" src="assets/fondo%20entrevista.png" width="1024" height="931" alt="">
+          <img class="ec-ilustracion__cubierta" src="assets/fondo%20entrevista%20cubierta%20entrevistado.png" width="229" height="214" alt="">
+        </div>
+      </div>
+
+      <!-- ============ ESCENA 04 — PRIMERA ENTREVISTA ============ -->
+      <section class="ec-escena ec-e04" id="ec-e04" aria-label="Primera entrevista">
+        <div class="ec-escenario">
+          <div class="ec-composicion">
+            <p class="ec-texto ec-e04__contexto" id="ec-e04-contexto">[Fragmento de la primera entrevista, San Miguel]</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ESCENA 05 — CONVERSACIÓN Y SUPERPOSICIÓN ============ -->
+      <!-- Los textos corren con el scroll natural y pasan por encima de la ilustración.
+           --der: entrevistadora · --izq: entrevistado · --relato: narración -->
+      <section class="ec-e05" id="ec-e05" aria-label="Conversación">
+        <div class="ec-columna">
+          <div class="ec-voz ec-voz--der"><h2 class="ec-solo-lectores">Entrevistadora:</h2><svg class="ec-voz__indicador" viewBox="0 0 209 12" aria-hidden="true"><path pathLength="1" d="M.6 11.2 6.4 1.6Q7.3.2 8.2 1.6L14 11.2H208"/></svg>
+            <p class="ec-texto">Al pensar en el concepto <strong>“prostitución”, ¿qué tipo de personas crees que compran estos servicios? y ¿qué tipo de personas crees que los "venden"?</strong></p></div>
+          <div class="ec-voz ec-voz--izq"><h2 class="ec-solo-lectores">Entrevistado:</h2><svg class="ec-voz__indicador" viewBox="0 0 209 12" aria-hidden="true"><path pathLength="1" d="M.6 11.2 6.4 1.6Q7.3.2 8.2 1.6L14 11.2H208"/></svg>
+            <p class="ec-texto">Mhh... En si, hay gente que llega a la prostitución por un tema de falta de información más que nada...</p>
+            <p class="ec-texto">Hay gente que cree que está entre la espada y la pared sin ver todas sus posibilidades para poder generar dinero de una buena forma y vivir bien, llegando a delictuar.</p></div>
+          <div class="ec-voz ec-voz--der"><h2 class="ec-solo-lectores">Entrevistadora:</h2><svg class="ec-voz__indicador" viewBox="0 0 209 12" aria-hidden="true"><path pathLength="1" d="M.6 11.2 6.4 1.6Q7.3.2 8.2 1.6L14 11.2H208"/></svg>
+            <p class="ec-texto">¿Crees que la prostitución y la delincuencia van de la mano?</p></div>
+          <div class="ec-voz ec-voz--izq"><h2 class="ec-solo-lectores">Entrevistado:</h2><svg class="ec-voz__indicador" viewBox="0 0 209 12" aria-hidden="true"><path pathLength="1" d="M.6 11.2 6.4 1.6Q7.3.2 8.2 1.6L14 11.2H208"/></svg>
+            <p class="ec-texto">Es de la misma cultura.</p>
+            <p class="ec-texto">Es una cultura que se basa en decir: "no, es que tú tuviste las oportunidades de estudiar" es mentira... mucha gente se da la oportunidad solita, no toda la gente nació en un calzón de plata, por decirlo de alguna forma.</p></div>
+          <div class="ec-voz ec-voz--relato">
+            <p class="ec-texto">Luego de una extendida conversación, pasamos a la segunda (y última) pregunta pauteada de la entrevista...</p></div>
+          <div class="ec-voz ec-voz--der"><h2 class="ec-solo-lectores">Entrevistadora:</h2><svg class="ec-voz__indicador" viewBox="0 0 209 12" aria-hidden="true"><path pathLength="1" d="M.6 11.2 6.4 1.6Q7.3.2 8.2 1.6L14 11.2H208"/></svg>
+            <p class="ec-texto">Por como es la sociedad chilena, <strong>¿crees que funcionaría un nightclub o café con piernas para lesbianas?</strong></p>
+            <p class="ec-texto ec-texto--seguido">O sea, ¿crees que las mujeres pagarían por ir a ver o contratar los servicios de chiquillas?</p></div>
+          <div class="ec-voz ec-voz--izq"><h2 class="ec-solo-lectores">Entrevistado:</h2><svg class="ec-voz__indicador" viewBox="0 0 209 12" aria-hidden="true"><path pathLength="1" d="M.6 11.2 6.4 1.6Q7.3.2 8.2 1.6L14 11.2H208"/></svg>
+            <p class="ec-texto">Un espacio para lesbianas sería pero más que bueno.</p>
+            <p class="ec-texto">Por ejemplo, el cerro santa lucia está lleno de <em>huecos</em> pero hay poco espacio para ellas, porque los hombres son mas hueveados con eso.</p></div>
+          <div class="ec-voz ec-voz--der"><h2 class="ec-solo-lectores">Entrevistadora:</h2><svg class="ec-voz__indicador" viewBox="0 0 209 12" aria-hidden="true"><path pathLength="1" d="M.6 11.2 6.4 1.6Q7.3.2 8.2 1.6L14 11.2H208"/></svg>
+            <p class="ec-texto">¿A qué te refieres con eso? ¿Que los hombres son mas impulsivos?</p></div>
+          <div class="ec-voz ec-voz--izq"><h2 class="ec-solo-lectores">Entrevistado:</h2><svg class="ec-voz__indicador" viewBox="0 0 209 12" aria-hidden="true"><path pathLength="1" d="M.6 11.2 6.4 1.6Q7.3.2 8.2 1.6L14 11.2H208"/></svg>
+            <p class="ec-texto">La mujer es mucho peor, mi linda, no te lo digo? <strong>yo en mis años mozos trabajé de stripper, tenía mi grupo... hasta viajamos al extranjero y todo,</strong> y te podría decir que el comportamiento de la mujer, cuando uno hace su baile y se va desnudando, uffff... es mas salvaje que el hombre, cien mil veces.</p></div>
+          <div class="ec-voz ec-voz--der"><h2 class="ec-solo-lectores">Entrevistadora:</h2><svg class="ec-voz__indicador" viewBox="0 0 209 12" aria-hidden="true"><path pathLength="1" d="M.6 11.2 6.4 1.6Q7.3.2 8.2 1.6L14 11.2H208"/></svg>
+            <p class="ec-texto">¿Te pasó a ti? Esto de que se te lanzaran...</p></div>
+          <div class="ec-voz ec-voz--izq"><h2 class="ec-solo-lectores">Entrevistado:</h2><svg class="ec-voz__indicador" viewBox="0 0 209 12" aria-hidden="true"><path pathLength="1" d="M.6 11.2 6.4 1.6Q7.3.2 8.2 1.6L14 11.2H208"/></svg>
+            <p class="ec-texto">Yo gracias a dios no, pero un compañero sí donde claro, tuvimos que sacar... Lo rico es que cuando tu haces un trabajo... bueno, aquí la gente no entiende mucho... pero <strong>el baile de stripper NO es un puto, no es un puto; es un bailador exótico.</strong> Como tal, si haces un buen trabajo, vas teniendo mucha clientela y ganando mucha plata y es genial.</p>
+            <p class="ec-texto">Ahora, <strong>cuando pasa al otro contexto, al de puto;</strong> ya no se puede hacer mas contactos, pierdes clientes, <strong>pierdes la potencia de la empresa.</strong></p></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ ESCENA 06 — TRANSICIÓN CROMÁTICA MEDIANTE SEMITONOS ============ -->
+    <!-- En la versión animada la dibuja #ec-trama (arriba, en el fondo común).
+         En la estática se usa el recurso "mancha roja" -->
+    <div class="ec-e06" id="ec-e06" aria-hidden="true"><img src="assets/mancha%20roja.png" width="1024" height="931" alt="" loading="lazy"></div>
+
+    <!-- ============ ESCENA 07 — DISPOSICIÓN A CONVERSAR ============ -->
+    <section class="ec-escena ec-e07" id="ec-e07" aria-label="Disposición a conversar">
+      <div class="ec-escenario">
+        <div class="ec-composicion" id="ec-e07-composicion">
+          <p class="ec-texto ec-e07__texto" id="ec-e07-texto">Para mi sorpresa, la disposición a conversar abiertamente sobre estos temas fue mayor de la que esperaba.</p>
+          <!-- 47 unidades = personas abordadas. Las dos últimas pierden el relleno -->
+          <svg class="ec-e07__unidades" id="ec-e07-unidades" viewBox="0 0 390 152" role="img" aria-label="Cuarenta y siete círculos rojos representan a las personas abordadas. Cuarenta y cinco quedan rellenos y dos conservan solo el contorno.">
+            <circle class="ec-unidad" cx="40.9" cy="10.0" r="8.5"/><circle class="ec-unidad" cx="75.2" cy="10.0" r="8.5"/><circle class="ec-unidad" cx="109.6" cy="10.0" r="8.5"/><circle class="ec-unidad" cx="143.9" cy="10.0" r="8.5"/><circle class="ec-unidad" cx="178.2" cy="10.0" r="8.5"/><circle class="ec-unidad" cx="212.5" cy="10.0" r="8.5"/><circle class="ec-unidad" cx="246.9" cy="10.0" r="8.5"/><circle class="ec-unidad" cx="281.2" cy="10.0" r="8.5"/><circle class="ec-unidad" cx="315.5" cy="10.0" r="8.5"/><circle class="ec-unidad" cx="349.9" cy="10.0" r="8.5"/>
+            <circle class="ec-unidad" cx="40.9" cy="42.4" r="8.5"/><circle class="ec-unidad" cx="75.2" cy="42.4" r="8.5"/><circle class="ec-unidad" cx="109.6" cy="42.4" r="8.5"/><circle class="ec-unidad" cx="143.9" cy="42.4" r="8.5"/><circle class="ec-unidad" cx="178.2" cy="42.4" r="8.5"/><circle class="ec-unidad" cx="212.5" cy="42.4" r="8.5"/><circle class="ec-unidad" cx="246.9" cy="42.4" r="8.5"/><circle class="ec-unidad" cx="281.2" cy="42.4" r="8.5"/><circle class="ec-unidad" cx="315.5" cy="42.4" r="8.5"/><circle class="ec-unidad" cx="349.9" cy="42.4" r="8.5"/>
+            <circle class="ec-unidad" cx="40.9" cy="74.8" r="8.5"/><circle class="ec-unidad" cx="75.2" cy="74.8" r="8.5"/><circle class="ec-unidad" cx="109.6" cy="74.8" r="8.5"/><circle class="ec-unidad" cx="143.9" cy="74.8" r="8.5"/><circle class="ec-unidad" cx="178.2" cy="74.8" r="8.5"/><circle class="ec-unidad" cx="212.5" cy="74.8" r="8.5"/><circle class="ec-unidad" cx="246.9" cy="74.8" r="8.5"/><circle class="ec-unidad" cx="281.2" cy="74.8" r="8.5"/><circle class="ec-unidad" cx="315.5" cy="74.8" r="8.5"/><circle class="ec-unidad" cx="349.9" cy="74.8" r="8.5"/>
+            <circle class="ec-unidad" cx="40.9" cy="107.2" r="8.5"/><circle class="ec-unidad" cx="75.2" cy="107.2" r="8.5"/><circle class="ec-unidad" cx="109.6" cy="107.2" r="8.5"/><circle class="ec-unidad" cx="143.9" cy="107.2" r="8.5"/><circle class="ec-unidad" cx="178.2" cy="107.2" r="8.5"/><circle class="ec-unidad" cx="212.5" cy="107.2" r="8.5"/><circle class="ec-unidad" cx="246.9" cy="107.2" r="8.5"/><circle class="ec-unidad" cx="281.2" cy="107.2" r="8.5"/><circle class="ec-unidad" cx="315.5" cy="107.2" r="8.5"/><circle class="ec-unidad" cx="349.9" cy="107.2" r="8.5"/>
+            <circle class="ec-unidad" cx="40.9" cy="139.6" r="8.5"/><circle class="ec-unidad" cx="75.2" cy="139.6" r="8.5"/><circle class="ec-unidad" cx="109.6" cy="139.6" r="8.5"/><circle class="ec-unidad" cx="143.9" cy="139.6" r="8.5"/><circle class="ec-unidad" cx="178.2" cy="139.6" r="8.5"/>
+            <g class="ec-unidad ec-unidad--contorno"><circle class="ec-unidad__relleno" cx="212.5" cy="139.6" r="8.5"/><circle class="ec-unidad__trazo" cx="212.5" cy="139.6" r="8.5" pathLength="13"/></g>
+            <g class="ec-unidad ec-unidad--contorno"><circle class="ec-unidad__relleno" cx="246.9" cy="139.6" r="8.5"/><circle class="ec-unidad__trazo" cx="246.9" cy="139.6" r="8.5" pathLength="13"/></g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ESCENA 08 — PREGUNTA AUTORAL ============ -->
+    <section class="ec-escena ec-e08" id="ec-e08" aria-label="Pregunta autoral">
+      <div class="ec-escenario">
+        <div class="ec-composicion">
+          <p class="ec-texto ec-e08__entrada" id="ec-e08-entrada">Entonces me pregunté...</p>
+          <p class="ec-pregunta ec-e08__pregunta" id="ec-e08-pregunta">Acaso ¿es un tema del que no queremos hablar o solo uno sobre el que pocas veces nos preguntamos?</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ESCENA 09 — CONEXIÓN GRÁFICA Y TRAZO PUNTEADO ============ -->
+    <section class="ec-escena ec-e09" id="ec-e09" aria-label="A quiénes imaginamos">
+      <div class="ec-escenario">
+        <div class="ec-composicion">
+          <svg class="ec-conector" aria-hidden="true"><path class="ec-punteado" id="ec-e09-trazo" d="M142 36H55V166"/></svg>
+          <p class="ec-texto ec-e09__texto" id="ec-e09-texto">Aunque las respuestas eran distintas, algunas palabras comenzaron a repetirse.</p>
+          <p class="ec-pregunta ec-e09__pregunta" id="ec-e09-pregunta">¿A quiénes imaginamos cuando hablamos de trabajo sexual?</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ESCENA 10 — PERFILES IMAGINADOS ============ -->
+    <section class="ec-escena ec-e10" id="ec-e10" aria-label="Perfiles imaginados">
+      <div class="ec-escenario">
+        <div class="ec-composicion">
+          <p class="ec-texto ec-e10__entrada" id="ec-e10-entrada">Según las personas entrevistadas...</p>
+          <div class="ec-rueda" id="ec-e10-venden">
+            <p class="ec-texto ec-rueda__frase">Quienes venden <br>estos servicios son:</p>
+            <ul class="ec-rueda__conceptos">
+              <li>Mujeres</li>
+              <li>Con necesidades económicas</li>
+              <li>Pobres</li>
+              <li>Jóvenes</li>
+              <li>Sin oportunidades laborales</li>
+              <li>Extranjeras</li>
+              <li>Marginalizadas</li>
+              <li>Trabajadoras</li>
+              <li>Con problemas de consumo de drogas</li>
+              <li>Emprendedoras</li>
+            </ul>
+          </div>
+          <div class="ec-rueda" id="ec-e10-compran">
+            <p class="ec-texto ec-rueda__frase">Quienes compran <br>estos servicios son:</p>
+            <ul class="ec-rueda__conceptos">
+              <li>Hombres</li>
+              <li>«Viejos»</li>
+              <li>Adinerados</li>
+              <li>Casados</li>
+              <li>Solitarios</li>
+              <li>Sin habilidades sociales</li>
+              <li>Necesitados</li>
+              <li>Oficinistas</li>
+              <li>En busca de placer</li>
+              <li>Solteros</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ESCENA 11 — VIDEO DE ENTREVISTAS CALLEJERAS ============ -->
+    <section class="ec-escena ec-e11" id="ec-e11" aria-label="Video de entrevistas callejeras">
+      <div class="ec-escenario">
+        <div class="ec-composicion">
+          <figure class="ec-video" id="ec-video">
+            <div class="ec-video__marco">
+              <video class="ec-video__imagen" id="ec-video-imagen" src="assets/video%20web%20demo%20final.mp4" width="1920" height="1080" muted playsinline webkit-playsinline disablepictureinpicture preload="metadata" tabindex="-1" aria-label="Fragmento del video Entrevistas callejeras, con subtítulos en la imagen"></video>
+              <!-- Dos botones hermanos: tocar el sonido nunca llega al botón de pausa -->
+              <button class="ec-video__superficie" id="ec-video-reproducir" type="button" aria-label="Reproducir video"></button>
+              <button class="ec-video__sonido" id="ec-video-sonido" type="button" aria-label="Activar sonido">
+                <img class="ec-video__icono-off" src="assets/volumen%20off.svg" width="33" height="33" alt="">
+                <img class="ec-video__icono-on" src="assets/volumen%20on.svg" width="33" height="33" alt="">
+              </button>
+            </div>
+            <!-- La dirección es provisional: cuando exista la definitiva, cambiar el <span> por <a href="…"> -->
+            <figcaption class="ec-credito">Fragmento video Entrevistas Callejeras volumen 01.<br>Versión completa disponible en <span class="ec-credito__enlace">https://www.youtube.com/watch?v=8xK2mP9zQ4</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ESCENA 12 — INTRODUCCIÓN AL HALLAZGO ============ -->
+    <section class="ec-escena ec-e12" id="ec-e12" aria-label="Introducción al hallazgo">
+      <div class="ec-escenario">
+        <div class="ec-composicion">
+          <p class="ec-pregunta ec-e12__pausa"><span id="ec-e12-pausa">Sin embargo,</span> <span id="ec-e12-resto">no todas las respuestas encajaban en estas representaciones.</span></p>
+          <p class="ec-texto ec-e12__texto" id="ec-e12-texto">De las 45 personas entrevistadas, <strong>8&nbsp;declararon anónimamente haber ofrecido servicios sexuales,</strong> de manera presencial o virtual.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ESCENAS 13 Y 14 — comparten escenario ============ -->
+    <section class="ec-escena ec-e13" id="ec-e13" aria-label="Visualización e interpretación del hallazgo">
+      <div class="ec-escenario">
+        <div class="ec-composicion">
+          <!-- ESCENA 13 — Visualización del 17,8 % -->
+          <div class="ec-e13__grafica" id="ec-e13-grafica">
+            <!-- Dos imágenes superpuestas: la completa (fija) y el fragmento que se revela encima -->
+            <div class="ec-pieza ec-manzana" style="--x:-20; --y:-33; --w:269.315" role="img" aria-label="Manzana en semitonos, atenuada. Su parte inferior, que representa el 17,8 %, tiene el color completo.">
+              <img class="ec-manzana__base" src="assets/manzana-con-opacidad.svg" width="269" height="245" alt="">
+              <img class="ec-manzana__fragmento" id="ec-e13-fragmento" src="assets/manzana-17-8-a-color.svg" width="117" height="45" alt="">
+            </div>
+            <svg class="ec-e13__linea" viewBox="0 0 390 200" aria-hidden="true"><path class="ec-punteado" id="ec-e13-trazo" d="M53.5 153H340"/></svg>
+            <p class="ec-texto ec-e13__texto"><span id="ec-e13-cifra">O sea, un 17,8&nbsp;%</span> <span id="ec-e13-explicacion">de las personas entrevistadas.</span></p>
+          </div>
+          <!-- ESCENA 14 — Interpretación del hallazgo -->
+          <p class="ec-texto ec-e14__texto" id="ec-e14-texto">Un dato que, sin pretender representar a la población santiaguina, <strong>invita a cuestionar la distancia entre los perfiles que imaginamos y las personas con las que convivimos.</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ESCENAS 15 Y 16 — comparten escenario ============ -->
+    <section class="ec-escena ec-e15" id="ec-e15" aria-label="Disputa por el significado y pregunta final">
+      <div class="ec-escenario">
+        <div class="ec-composicion" id="ec-e15-composicion">
+          <!-- ESCENA 15 — Disputa por el significado -->
+          <div class="ec-e15__texto" id="ec-e15-texto">
+            <p class="ec-texto">Durante las conversaciones, algunas personas asociaron espontáneamente el término con delitos como la trata de personas o la explotación sexual de niñas, niños y adolescentes.</p>
+            <p class="ec-texto">Estas asociaciones abren otra interrogante:</p>
+          </div>
+          <!-- ESCENA 16 — Pregunta final y cierre del demo -->
+          <svg class="ec-conector" aria-hidden="true"><path class="ec-punteado" id="ec-e16-trazo" d="M86 60H50V330"/></svg>
+          <p class="ec-pregunta ec-e16__pregunta" id="ec-e16-pregunta">¿Estamos hablando del mismo fenómeno?</p>
+          <p class="ec-texto ec-e16__reflexion" id="ec-e16-reflexion">Distinguir el trabajo sexual consentido entre personas adultas de las distintas formas de explotación y violencia resulta fundamental para comprender esta discusión.</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="ec-etiqueta-demo">ESTO ES UN DEMO</p>
+
+  </article>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <!-- Las secciones que aún no existen (Sobre el proyecto, Preguntas frecuentes, Metodología) van sin enlace. -->
+  <footer class="ec-pie">
+    <div class="ec-pie__redes"><div class="ec-columna"><p>SÍGUENOS</p><p>Ig: <a href="https://instagram.com/proyectosinverguenzas" target="_blank" rel="noopener">@proyectosinverguenzas</a></p></div></div>
+    <div class="ec-columna">
+      <div class="ec-pie__marca">
+        <p class="ec-pie__lema">Nada sobre nosotr_s,<br>sin nosotr_s.</p>
+        <img class="ec-pie__logo" src="assets/general/logo%20gris.svg" width="495" height="140" alt="[SIN]VERGÜENZAS">
+      </div>
+      <div class="ec-pie__columnas">
+        <div>
+          <h2>CONOCE</h2>
+          <ul><li><a href="../../glosario.html">Glosario Colaborativo</a></li><li>Sobre el proyecto</li><li><a href="mailto:sin.verguenzas.proyecto@gmail.com">Contacto</a></li></ul>
+          <h2>EXPLORA</h2>
+          <ul><li><a href="index.html">Imaginarios callejeros</a></li><li><a href="../../escritos.html">Escritos Sin Vergüenza</a></li><li><a href="../../index.html#contralecturas">Contralecturas</a></li></ul>
+        </div>
+        <div>
+          <h2>DUDAS</h2>
+          <ul><li>Preguntas frecuentes.</li><li>Sobre el proyecto.</li><li>Metodología.</li></ul>
+          <h2>MÁS INFORMACIÓN</h2>
+          <ul><li><a href="https://www.sial.cl" target="_blank" rel="noopener">www.sial.cl</a></li><li><a href="https://www.fundacionmargen.cl" target="_blank" rel="noopener">www.fundacionmargen.cl</a></li><li><a href="https://www.redtrasex.org" target="_blank" rel="noopener">www.redtrasex.org</a></li></ul>
+        </div>
+      </div>
+      <p class="ec-pie__correo">Comentarios y colaboraciones, enviar correo a:<br><a href="mailto:sin.verguenzas.proyecto@gmail.com">sin.verguenzas.proyecto@gmail.com</a></p>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

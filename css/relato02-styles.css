@@ -1,0 +1,467 @@
+/* ==========================================================================
+   [SIN]VERGÜENZAS — ¿Quién vende y quién compra? Entrevistas callejeras, vol. 01
+
+   ÍNDICE
+   0. Solo para esta página demo (no llevar al sitio)
+   1. Variables (colores, tipografía, duración de las escenas)
+   2. Tipografías
+   3. Base y estilos de texto
+   4. Cabecera y barra de progreso
+   5. Escenas 01 a 16 (composición; es también la versión estática)
+   6. Footer
+   7. Modo animado (.ec--animado: con JavaScript y sin "reducir movimiento")
+
+   Todas las clases empiezan con "ec-" y dependen de .ec, para no interferir con
+   otros módulos del sitio.
+   ========================================================================== */
+
+
+/* 0. SOLO PARA ESTA PÁGINA DEMO
+   ========================================================================== */
+body.ec-demo { margin: 0; background: #EDEDED; }
+
+
+/* 1. VARIABLES
+   ========================================================================== */
+.ec {
+  /* Colores */
+  --ec-rojo-fondo: #FF4247;       /* fondo de la primera parte; igual al de los recursos PNG */
+  --ec-rojo: #E84549;             /* textos, puntos y trazos sobre gris */
+  --ec-morado: #BF69F7;
+  --ec-texto: #333333;
+  --ec-fondo: #EDEDED;
+  --ec-fondo-footer: #F1E3FF;
+  --ec-blanco: #FFFFFF;
+  --ec-progreso-fondo: #E8E8E8;
+  --ec-crema: #FFF1E6;            /* fondo del video mientras carga */
+
+  /* Familias */
+  --ec-alecrim: "Alecrim", sans-serif;
+  --ec-kyoto: "PP Kyoto", serif;
+  --ec-inter: "Inter", sans-serif;
+
+  /* Tamaños (1rem = 16 px) e interlineados */
+  --ec-titulo-tam: 1.875rem;      --ec-titulo-int: 2.25rem;      /* 30 / 36 */
+  --ec-texto-tam: .8125rem;       --ec-texto-int: 1.0625rem;     /* 13 / 17 */
+  --ec-pregunta-tam: 1.5rem;      --ec-pregunta-int: 1.75rem;    /* 24 / 28 */
+  --ec-concepto-tam: 1.375rem;    --ec-concepto-int: 1.625rem;   /* 22 / 26 */
+  --ec-secundario-tam: .8125rem;  --ec-secundario-int: 1rem;     /* 13 / 16 */
+  --ec-etiqueta-tam: .75rem;                                     /* 12 */
+  --ec-credito-tam: .5rem;        --ec-credito-int: .6875rem;    /* 8 / 11 */
+  --ec-texto-tracking: 0.01em;
+
+  /* --u equivale a 1 px de la mesa de trabajo de 390 px. No modificar. */
+  --u: calc(100cqw / 390);
+  --margen: calc(18 * var(--u));  /* margen izquierdo y derecho de la composición */
+
+  /* Líneas punteadas: diámetro y separación de los puntos */
+  --ec-punto-grosor: 1.701px;
+  --ec-punto-separacion: 4.252px;
+
+  /* DURACIÓN DE LAS ESCENAS
+     Cuánto scroll permanece anclada cada una, en % del alto de pantalla
+     (100 = una pantalla completa). Más alto = más lento.
+     Los momentos internos de cada animación están en script.js, en AJUSTES. */
+  --ec-e01-duracion: 400;
+  --ec-e02-duracion: 480;
+  --ec-e03-duracion: 180;
+  --ec-e04-duracion: 210;
+  --ec-e05-separacion: 46;        /* espacio entre intervenciones de la conversación */
+  --ec-e07-duracion: 420;         /* incluye el final de la transición de semitonos */
+  --ec-e08-duracion: 260;
+  --ec-e09-duracion: 320;
+  --ec-e10-duracion: 860;         /* 20 conceptos */
+  --ec-e11-duracion: 300;
+  --ec-e12-duracion: 360;
+  --ec-e13-duracion: 560;         /* escenas 13 y 14 */
+  --ec-e15-duracion: 480;         /* escenas 15 y 16 */
+
+  /* Cabecera */
+  --ec-cabecera-alto: 90px;
+  --ec-cabecera-visible: 30px;    /* franja con la barra que queda fija al bajar */
+
+  /* Alto útil: promedio entre el navegador móvil con y sin su barra, para que el
+     centro no salte cuando esa barra se esconde (mismo criterio del relato anterior) */
+  --ec-alto-escena: calc((100svh + 100lvh) / 2 - var(--ec-cabecera-visible));
+}
+
+@media (min-width: 481px) { .ec { --u: 1px; } }   /* escritorio: columna móvil centrada */
+
+/* En pantallas extremadamente pequeñas bajan solo las preguntas y los conceptos */
+@media (max-width: 350px), (max-height: 560px) {
+  .ec {
+    --ec-pregunta-tam: 1.3125rem; --ec-pregunta-int: 1.5625rem;  /* 21 / 25 */
+    --ec-concepto-tam: 1.1875rem; --ec-concepto-int: 1.4375rem;  /* 19 / 23 */
+  }
+}
+
+
+/* 2. TIPOGRAFÍAS — las mismas del relato anterior, copiadas en assets/fonts
+   ========================================================================== */
+@font-face {
+  font-family: "Alecrim";
+  src: url("assets/fonts/Alecrim-Light.woff2") format("woff2");
+  font-weight: 300; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: "PP Kyoto";
+  src: url("assets/fonts/PPKyoto-LightItalic.otf") format("opentype");
+  font-weight: 300; font-style: italic; font-display: block;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("assets/fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("assets/fonts/InterVariable-Italic.woff2") format("woff2");
+  font-weight: 100 900; font-style: italic; font-display: block;
+}
+
+
+/* 3. BASE Y ESTILOS DE TEXTO
+   ========================================================================== */
+.ec, .ec *, .ec *::before, .ec *::after { box-sizing: border-box; }
+.ec {
+  position: relative;
+  container-type: inline-size;
+  overflow-x: clip;               /* recorta lo que sale por los lados sin romper el anclaje */
+  background: var(--ec-fondo);
+  color: var(--ec-texto);
+  font-family: var(--ec-inter);
+  font-weight: 300;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.ec :where(h1, h2, p, ul, figure) { margin: 0; padding: 0; }
+.ec :where(ul) { list-style: none; }
+.ec strong { font-weight: 700; letter-spacing: 0; }
+.ec :where(img, svg, video) { display: block; }
+
+.ec-columna, .ec-composicion {
+  position: relative;
+  width: calc(390 * var(--u));
+  margin-inline: auto;
+}
+
+/* Pieza: recurso gráfico ubicado con --x, --y, --w en px de la mesa de 390.
+   --k es su escala: normalmente --u, salvo en el mapa. */
+.ec .ec-pieza {
+  position: absolute;
+  left: calc(var(--x) * var(--k, var(--u)));
+  top: calc(var(--y) * var(--k, var(--u)));
+  width: calc(var(--w) * var(--k, var(--u)));
+  height: auto;
+  max-width: none;
+}
+
+.ec .ec-titulo { font: 300 var(--ec-titulo-tam)/var(--ec-titulo-int) var(--ec-alecrim); }
+.ec-titulo em { font: italic 300 1em/1 var(--ec-kyoto); }
+.ec-texto { font-size: var(--ec-texto-tam); line-height: var(--ec-texto-int); letter-spacing: var(--ec-texto-tracking); }
+.ec-texto em { font: italic 300 1.1em/1 var(--ec-kyoto); }
+.ec-pregunta { font: italic 300 var(--ec-pregunta-tam)/var(--ec-pregunta-int) var(--ec-kyoto); color: var(--ec-rojo); }
+.ec-secundario { font-size: var(--ec-secundario-tam); line-height: var(--ec-secundario-int); letter-spacing: var(--ec-texto-tracking); }
+.ec-credito { font: italic 300 var(--ec-credito-tam)/var(--ec-credito-int) var(--ec-inter); text-align: left; }
+
+/* Sobre fondo rojo, todo el texto es blanco y un grado más grueso, por legibilidad */
+.ec-rojo, .ec-rojo .ec-pregunta { color: var(--ec-blanco); }
+.ec-rojo .ec-texto, .ec-rojo .ec-secundario { font-weight: 400; }
+
+/* Trazo de puntos redondos: tamaño y separación constantes */
+.ec-punteado {
+  fill: none;
+  stroke: var(--ec-rojo);
+  stroke-width: var(--ec-punto-grosor);
+  stroke-linecap: round;
+  stroke-dasharray: 0 var(--ec-punto-separacion);
+}
+/* Conector: script.js calcula su recorrido desde el texto hasta la pregunta */
+.ec-conector { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+
+.ec-solo-lectores {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+
+/* 4. CABECERA Y BARRA DE PROGRESO
+   La cabecera sube con la página y solo queda fija la franja de la barra.
+   ========================================================================== */
+.ec-cabecera {
+  position: sticky;
+  top: calc(var(--ec-cabecera-visible) - var(--ec-cabecera-alto));
+  z-index: 10;
+  height: var(--ec-cabecera-alto);
+  background: var(--ec-blanco);
+}
+.ec-cabecera__logo { position: absolute; left: calc(23.3 * var(--u)); top: 23.5px; width: 61px; height: auto; }
+.ec-progreso {
+  position: absolute;
+  left: calc(21.5 * var(--u)); right: calc(20.5 * var(--u)); top: 70.5px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--ec-progreso-fondo);
+  overflow: hidden;
+}
+.ec-progreso__relleno { height: 100%; border-radius: 4px; background: var(--ec-rojo); transform: translateX(-94.5%); }
+
+
+/* 5. ESCENAS
+   Aquí va la composición de cada una. Sin animación, se leen una bajo la otra.
+   ========================================================================== */
+.ec-relato { position: relative; }
+.ec-fondo { display: none; }
+.ec-escena { position: relative; padding-block: 60px; }
+.ec-rojo { background: var(--ec-rojo-fondo); }
+
+/* ---- ESCENA 01 — Preguntas iniciales ---- */
+.ec-e01__portada { display: grid; align-content: center; justify-items: center; min-height: 480px; }
+.ec-e01__modulo { position: absolute; left: calc(21 * var(--u)); top: 30px; }
+.ec-e01__instruccion { margin-top: 30px; }
+.ec-e01__preguntas > * { margin-left: calc(84 * var(--u)); width: calc(288 * var(--u)); }
+.ec-e01__preguntas .ec-pregunta { margin-top: 8px; }
+.ec-e01__preguntas > .ec-pregunta { margin-top: 40px; }
+
+/* ---- ESCENA 02 — Salir a preguntar ----
+   El mapa se reduce solo si la pantalla es muy baja, para que la escena quepa completa */
+.ec-e02 { --k: var(--u); }
+.ec-e02__mapa { width: calc(390 * var(--k)); height: calc(590 * var(--k)); }
+.ec-e02__puntos { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: var(--ec-blanco); }
+.ec-e02__salida { position: absolute; left: calc(18 * var(--k)); top: 0; width: calc(300 * var(--k)); }
+.ec-e02__intencion { position: absolute; left: calc(174 * var(--k)); top: calc(446 * var(--k)); width: calc(204 * var(--k)); }
+
+/* ---- ESCENA 03 — Pregunta de transición ---- */
+.ec-e03__pregunta { margin-left: var(--margen); width: calc(304 * var(--u)); }
+
+/* ---- ESCENA 04 — Primera entrevista ---- */
+.ec-ilustracion { padding-top: 60px; }
+/* El ancho corresponde al PNG completo, que tiene aire alrededor: la banca mide el 69 % */
+.ec-ilustracion__banca { position: relative; width: calc(250 * var(--u)); margin-inline: auto; }
+.ec-ilustracion__base { width: 100%; height: auto; }
+.ec-ilustracion__cubierta { position: absolute; left: 22.56%; top: 23.4%; width: 22.36%; height: auto; }   /* calza con el torso */
+.ec-e04 { padding-top: 0; }
+.ec-e04__contexto { width: calc(354 * var(--u)); margin-inline: auto; text-align: center; }
+
+/* ---- ESCENA 05 — Conversación ---- */
+.ec-e05 { position: relative; padding-bottom: 60px; }
+.ec-voz { width: calc(262 * var(--u)); margin-left: var(--margen); }
+.ec-voz + .ec-voz { margin-top: 64px; }
+.ec-voz--der { margin-left: calc(110 * var(--u)); }
+.ec-voz--relato { margin-left: calc(84 * var(--u)); width: calc(288 * var(--u)); }
+.ec-voz .ec-texto + .ec-texto { margin-top: var(--ec-texto-int); }
+.ec-voz .ec-texto + .ec-texto--seguido { margin-top: 6px; }
+/* Vértice hacia quien habla: a la izquierda en el entrevistado; en la entrevistadora, espejado */
+.ec-voz__indicador { width: calc(250 * var(--u)); height: auto; margin-bottom: 10px; overflow: visible; }
+.ec-voz--der .ec-voz__indicador { transform: scaleX(-1); }
+.ec-voz__indicador path { fill: none; stroke: var(--ec-blanco); stroke-width: .84; stroke-linejoin: round; stroke-dasharray: 1; }
+
+/* ---- ESCENA 06 — Semitonos (versión estática) ---- */
+.ec-e06 { height: 200px; overflow: hidden; }
+.ec-e06 img { width: 220%; max-width: none; height: 520px; margin: -170px 0 0 -60%; object-fit: fill; }   /* solo el borde inferior */
+
+/* ---- ESCENA 07 — Disposición a conversar ---- */
+.ec-e07__texto { margin-left: calc(104 * var(--u)); width: calc(268 * var(--u)); }
+.ec-e07__unidades { width: 100%; height: auto; margin-top: 44px; overflow: visible; }
+.ec-unidad { fill: var(--ec-rojo); }
+.ec-unidad__trazo { fill: none; stroke: var(--ec-rojo); stroke-width: 1.7; stroke-linecap: round; stroke-dasharray: 0 1; }
+.ec-unidad__relleno { opacity: 0; }                       /* estado final: solo contorno */
+
+/* ---- ESCENA 08 — Pregunta autoral ---- */
+.ec-e08__entrada, .ec-e08__pregunta { margin-left: calc(24 * var(--u)); width: calc(300 * var(--u)); }
+.ec-e08__pregunta { margin-top: 12px; }
+
+/* ---- ESCENA 09 — Conexión gráfica ---- */
+.ec-e09__texto { margin-left: calc(156 * var(--u)); width: calc(218 * var(--u)); }
+.ec-e09__pregunta { margin: 64px 0 0 var(--margen); width: calc(270 * var(--u)); }
+
+/* ---- ESCENA 10 — Perfiles imaginados ---- */
+.ec-e10__entrada { margin-left: var(--margen); width: calc(354 * var(--u)); }
+.ec-rueda { position: relative; display: flex; align-items: center; margin-top: 40px; }
+.ec-rueda__frase { margin-left: var(--margen); width: calc(168 * var(--u)); font-weight: 500; letter-spacing: 0; }
+.ec-rueda__conceptos {
+  margin-left: calc(4 * var(--u));
+  width: calc(194 * var(--u));
+  font: italic 300 var(--ec-concepto-tam)/var(--ec-concepto-int) var(--ec-kyoto);
+  color: var(--ec-rojo);
+}
+.ec-rueda__conceptos li + li { margin-top: 12px; }
+
+/* ---- ESCENA 11 — Video ---- */
+.ec-video { margin-inline: auto; width: calc(354 * var(--u)); }
+.ec-video .ec-credito { margin-top: 10px; }
+.ec-video__marco { position: relative; aspect-ratio: 354 / 250; background: var(--ec-crema); overflow: hidden; }
+.ec-video__imagen { width: 100%; height: 100%; object-fit: cover; }   /* proporción del wireframe */
+.ec-video button { margin: 0; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ec-video__superficie { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Área táctil de 48 px con el icono de 33 px al centro */
+.ec-video .ec-video__sonido { position: absolute; z-index: 1; right: 7px; bottom: 3px; display: grid; place-items: center; width: 48px; height: 48px; }
+.ec-video__sonido img { grid-area: 1 / 1; width: 33px; height: 33px; }
+.ec-video__icono-on { visibility: hidden; }
+.ec-video--con-sonido .ec-video__icono-on { visibility: visible; }
+.ec-video--con-sonido .ec-video__icono-off { visibility: hidden; }
+.ec-video button:focus-visible { outline: 2px solid var(--ec-morado); outline-offset: -4px; }
+/* Señal de "tocar para reproducir": solo si el video no puede partir solo
+   (movimiento reducido o ahorro de batería) */
+.ec-video--espera-toque .ec-video__superficie::after {
+  content: "";
+  position: absolute; left: 50%; top: 50%;
+  width: 14px; height: 16px;
+  translate: -35% -50%;
+  background: var(--ec-rojo);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.ec-video--espera-toque .ec-video__superficie::before {
+  content: "";
+  position: absolute; left: 50%; top: 50%;
+  width: 48px; height: 48px;
+  translate: -50% -50%;
+  border: 1px solid var(--ec-rojo); border-radius: 50%;
+  background: var(--ec-blanco);
+}
+
+/* ---- ESCENA 12 — Introducción al hallazgo ---- */
+.ec-e12__pausa { margin-left: var(--margen); width: calc(270 * var(--u)); }
+.ec-e12__texto { margin: 48px 0 0 calc(128 * var(--u)); width: calc(246 * var(--u)); }
+
+/* ---- ESCENA 13 — Visualización del 17,8 % ---- */
+.ec-e13__grafica { position: relative; height: calc(200 * var(--u)); }
+/* El fragmento se ubica en % del viewBox de la manzana (269.315 × 244.856). Sus medidas salen
+   del propio SVG: 117 × 45, desplazado 74 a la derecha y 186 hacia abajo. Así calzan siempre */
+.ec-manzana { aspect-ratio: 269.315 / 244.856; }
+.ec-manzana__base { width: 100%; height: 100%; }
+.ec-manzana__fragmento {
+  position: absolute;
+  left: calc(74 / 269.315 * 100%); top: calc(186 / 244.856 * 100%);
+  width: calc(117 / 269.315 * 100%); height: calc(45 / 244.856 * 100%);
+}
+.ec-e13__linea { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ec-e13__texto { position: absolute; left: calc(200 * var(--u)); top: calc(153 * var(--u) + 8px); width: calc(172 * var(--u)); }
+
+/* ---- ESCENA 14 — Interpretación ---- */
+.ec-e14__texto { margin: 34px 0 0 var(--margen); width: calc(308 * var(--u)); }
+
+/* ---- ESCENA 15 — Disputa por el significado ---- */
+.ec-e15__texto { margin-left: calc(92 * var(--u)); width: calc(284 * var(--u)); }
+.ec-e15__texto .ec-texto + .ec-texto { margin-top: 12px; }
+
+/* ---- ESCENA 16 — Pregunta final ---- */
+.ec-e16__pregunta { margin: 64px 0 0 var(--margen); width: calc(270 * var(--u)); }
+.ec-e16__reflexion { margin: 20px 0 0 var(--margen); width: calc(324 * var(--u)); }
+
+.ec .ec-etiqueta-demo {
+  position: relative;
+  width: fit-content;
+  margin: 90px auto 78px;
+  padding: 0 15px;
+  border: 1px solid var(--ec-morado);
+  border-radius: 14px;
+  font-size: var(--ec-etiqueta-tam); font-weight: 500; line-height: 26px;
+  color: var(--ec-morado);
+}
+
+
+/* 6. FOOTER (provisional: lo reemplaza el del sitio)
+   ========================================================================== */
+.ec-pie { position: relative; background: var(--ec-fondo-footer); font-size: var(--ec-secundario-tam); line-height: .9375rem; padding-bottom: 26px; }
+.ec-pie__redes { border-bottom: 1px solid var(--ec-texto); }
+.ec-pie__redes .ec-columna { display: flex; justify-content: space-between; align-items: center; height: 50px; padding-inline: calc(24 * var(--u)) calc(28 * var(--u)); }
+.ec-pie__marca { display: flex; justify-content: space-between; align-items: center; padding: 34px calc(28 * var(--u)) 0 calc(23 * var(--u)); }
+.ec-pie__lema { font: italic 300 1.1875rem/1.4375rem var(--ec-kyoto); }
+.ec-pie__logo { width: 78px; height: auto; }
+.ec-pie__columnas { display: grid; grid-template-columns: calc(186.5 * var(--u)) 1fr; margin: 40px 0 0 calc(23 * var(--u)); }
+.ec-pie .ec-pie__columnas h2 { font: inherit; }
+.ec-pie .ec-pie__columnas ul { margin: 13px 0; }
+.ec-pie .ec-pie__columnas ul:last-child { margin-bottom: 0; }
+.ec-pie .ec-pie__correo { margin: 32px 0 0 calc(24 * var(--u)); }
+.ec-pie__correo a { color: inherit; text-decoration: none; }
+
+
+/* 7. MODO ANIMADO
+   Cada escena es más alta que la pantalla: su .ec-escenario queda anclado mientras
+   dura el recorrido (--duracion). La escena siguiente se monta sobre el final de la
+   anterior, así que una termina de vaciarse justo cuando la otra queda en su lugar.
+   ========================================================================== */
+.ec--animado .ec-rojo { background: none; }              /* el rojo lo pone el fondo común */
+
+.ec--animado .ec-fondo {
+  display: block;
+  position: sticky; top: 0;
+  height: 100lvh; margin-bottom: -100lvh;
+  background: var(--ec-rojo-fondo);                      /* script.js lo reemplaza por la trama */
+}
+.ec-fondo__trama { display: block; width: 100%; height: 100%; }
+
+.ec--animado .ec-escena {
+  height: calc(var(--duracion) * 1svh + var(--ec-alto-escena));
+  padding: 0;
+  pointer-events: none;                                  /* las escenas se montan entre sí */
+}
+.ec--animado .ec-escena + .ec-escena,
+.ec--animado .ec-entrevista { margin-top: calc(-1 * var(--ec-alto-escena)); }
+
+.ec--animado .ec-escenario {
+  position: sticky;
+  top: var(--ec-cabecera-visible);
+  display: flex;                                         /* centra la composición */
+  height: var(--ec-alto-escena);
+}
+.ec--animado .ec-composicion { flex: none; margin: auto; }
+
+.ec--animado .ec-e01 { --duracion: var(--ec-e01-duracion); }
+.ec--animado .ec-e02 { --duracion: var(--ec-e02-duracion); }
+.ec--animado .ec-e03 { --duracion: var(--ec-e03-duracion); }
+.ec--animado .ec-e04 { --duracion: var(--ec-e04-duracion); }
+.ec--animado .ec-e07 { --duracion: var(--ec-e07-duracion); }
+.ec--animado .ec-e08 { --duracion: var(--ec-e08-duracion); }
+.ec--animado .ec-e09 { --duracion: var(--ec-e09-duracion); }
+.ec--animado .ec-e10 { --duracion: var(--ec-e10-duracion); }
+.ec--animado .ec-e11 { --duracion: var(--ec-e11-duracion); }
+.ec--animado .ec-e12 { --duracion: var(--ec-e12-duracion); }
+.ec--animado .ec-e13 { --duracion: var(--ec-e13-duracion); }
+.ec--animado .ec-e15 { --duracion: var(--ec-e15-duracion); }
+
+/* ---- ESCENA 01: título y preguntas ocupan el mismo centro ---- */
+.ec--animado .ec-e01__portada { position: absolute; inset: 0; min-height: 0; }
+.ec--animado .ec-e01__instruccion { position: absolute; top: calc(50% + 36px); }
+
+/* ---- ESCENA 02 ---- */
+.ec--animado .ec-e02 { --k: min(var(--u), calc(var(--ec-alto-escena) / 606)); }
+
+/* ---- ESCENAS 04 y 05: la ilustración queda fija; los textos pasan por encima ---- */
+.ec--animado .ec-entrevista { position: relative; }
+.ec--animado .ec-ilustracion {
+  position: sticky;
+  top: var(--ec-cabecera-visible);
+  display: grid; place-items: center;
+  height: var(--ec-alto-escena);
+  margin-bottom: calc(-1 * var(--ec-alto-escena));
+  padding: 0;
+}
+.ec--animado .ec-e04__contexto { translate: 0 calc(-120 * var(--u)); }   /* sobre la ilustración */
+.ec--animado .ec-e05 { z-index: 1; padding-bottom: calc(var(--ec-e05-separacion) * .6svh); }
+.ec--animado .ec-voz + .ec-voz { margin-top: calc(var(--ec-e05-separacion) * 1svh); }
+/* Halo del color del fondo: despega las letras de la trama blanca que queda detrás */
+.ec--animado .ec-voz .ec-texto { text-shadow: 0 0 2px var(--ec-rojo-fondo), 0 0 5px var(--ec-rojo-fondo), 0 0 9px var(--ec-rojo-fondo); }
+
+/* ---- ESCENA 06 ---- */
+.ec--animado .ec-e06 { display: none; }
+
+/* ---- ESCENA 10: rueda tipográfica ---- */
+.ec--animado .ec-e10 .ec-composicion { height: 100%; }
+.ec--animado .ec-e10__entrada { position: absolute; top: 11%; }
+.ec--animado .ec-rueda { position: absolute; inset: 0; margin: 0; }
+.ec--animado .ec-rueda__conceptos { position: absolute; left: calc(190 * var(--u)); top: 50%; margin: 0; }
+
+/* ---- ESCENA 11 ---- */
+.ec--animado .ec-video { pointer-events: auto; }
+
+.ec--animado .ec-etiqueta-demo { margin-top: 30svh; margin-bottom: 30svh; }
+
+
+/* 8. INTEGRACIÓN CON EL SITIO
+   Enlaces de la cabecera y el footer. No alteran el diseño aprobado.
+   ========================================================================== */
+.ec-cabecera__logo img { display: block; width: 100%; height: auto; }
+.ec-pie a { color: inherit; text-decoration: none; }
+.ec-pie a:hover, .ec-pie a:focus-visible { text-decoration: underline; }

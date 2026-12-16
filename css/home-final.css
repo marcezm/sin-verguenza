@@ -1,0 +1,41 @@
+/* Portada según wireframe móvil. Se carga DESPUÉS de style.css */
+body[data-pagina="index.html"]{background:#eee}
+.hero__revelado{background:#eee}
+.hero__scroll{top:35%;bottom:auto}
+.hero__pregunta{left:var(--pad);top:17%;transform:none;width:auto;text-align:left;white-space:pre-line;
+  color:var(--paleta-rojo);font-size:clamp(1.3rem,5.5vw,2.4rem);text-shadow:none}
+.resp em,.resp:nth-child(n) em{font-size:.6rem;transform:translate(-50%,-130%)}
+.lema{padding-top:24px;color:var(--paleta-rosado);font-size:clamp(1.15rem,4.8vw,2rem);font-weight:300;line-height:1.2}
+.lema p{max-width:28ch}
+.lema i{font-family:var(--serif)}
+.presentacion{padding:56px 0}
+.presentacion__texto{color:var(--paleta-negro);font-size:.85rem;margin-right:0}
+.foto{margin:0 auto;width:min(60%,340px)}
+.foto img{width:100%}
+.foto figcaption{font-size:.65rem;margin:24px -15% 0 15%}
+.foto cite{display:block}
+.intro__cita{color:var(--paleta-lila);margin:72px 0;width:auto}
+@media(min-width:800px){.presentacion__texto{margin-right:12%}}
+
+/* ===== Grilla móvil, medida sobre el wireframe (390 px de ancho) ===== */
+@media (max-width:800px){
+  body[data-pagina="index.html"]{--pad:5vw}
+  [data-pagina="index.html"] .hero__pregunta{left:6vw}
+  [data-pagina="index.html"] .lema p{margin-left:2vw;width:70vw;max-width:none}
+  [data-pagina="index.html"] .presentacion__texto{width:65vw;margin:0 0 0 20vw}
+  [data-pagina="index.html"] .foto{width:46vw;margin:0 0 0 25vw}
+  [data-pagina="index.html"] .foto figcaption{width:57vw;margin:24px 0 0 12vw}
+  [data-pagina="index.html"] .intro__cita{margin-left:0}
+  [data-pagina="index.html"] .lectura{grid-template-columns:23vw 1fr;gap:0}
+  [data-pagina="index.html"] .footer__cols{grid-template-columns:1fr 1fr;column-gap:3vw}
+}
+
+/* ===== Pie de página ===== */
+.pie{background:var(--paleta-lila-claro);padding:24px 5vw 40px;font-size:.75rem}
+.pie a{text-decoration:none}
+.pie ul{list-style:none;padding:0}
+.pie h3{font:300 .75rem var(--sans);margin-bottom:12px}
+.pie__fila{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 0 16px;border-bottom:1px solid var(--paleta-vino);margin-bottom:16px}
+.pie__lema p{font-family:var(--serif);font-style:italic;font-size:1.25rem;line-height:1.15}
+.pie__lema img{height:38px}
+.pie__cols{display:grid;grid-template-columns:44fr 46fr;column-gap:3vw;row-gap:24px;margin:24px 0 40px}

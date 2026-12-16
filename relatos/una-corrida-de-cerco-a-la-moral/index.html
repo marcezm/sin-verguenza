@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Una corrida de cerco a la moral — [SIN]VERGÜENZAS</title>
+  <meta name="description" content="Una corrida de cerco a la moral, por María José Clunes. Relato interactivo del proyecto [SIN]VERGÜENZAS.">
+
+  <!-- Activa el modo animado antes de pintar la página.
+       Sin JavaScript, con "reducir movimiento" o en pantallas muy bajas (celular
+       horizontal) se muestra la versión estática. La misma condición está en script.js -->
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce), (max-height: 460px)').matches) {
+      document.documentElement.classList.add('con-animacion');
+    }
+  </script>
+
+  <link rel="preload" href="assets/fonts/Alecrim-Light.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/PPKyoto-LightItalic.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../css/menu-relato.css">
+  <script src="script.js" defer onerror="document.documentElement.classList.remove('con-animacion')"></script>
+</head>
+<body data-base="../../" data-pagina="escritos.html">
+<!--
+  CÓMO SE UBICAN LOS GRÁFICOS
+  Cada recurso lleva en style="" su posición en la mesa de trabajo de 390 px:
+    - -x: distancia desde la izquierda   - -y: distancia desde arriba   - -w: ancho
+  (sin espacio entre los guiones). Son números de Illustrator, sin "px": la página
+  los escala sola según el ancho de la pantalla.
+
+  CÓMO FUNCIONA CADA ESCENA ANIMADA
+    .escena      recorrido de scroll de la composición (su duración está en styles.css)
+    .escenario   lo que queda anclado al centro de la pantalla mientras se transforma
+    .tras        lo que viene después: aparece recién cuando el escenario se libera
+  Los momentos de cada animación están en script.js, en AJUSTES.
+  .solo-estatica / .solo-animada: versión sin animación (estados del wireframe) y animada.
+-->
+<div id="app-menu"></div>
+
+<div class="pagina">
+
+  <!-- ============ CABECERA Y BARRA DE PROGRESO ============ -->
+  <header class="cabecera">
+    <a class="cabecera__logo" href="../../index.html" aria-label="Ir al inicio"><img src="assets/general/logo%20gris.svg" width="495" height="140" alt="[SIN]VERGÜENZAS"></a>
+    <button class="cabecera__menu" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+      <svg viewBox="0 0 32 16" aria-hidden="true"><path d="M0 .5H32M0 8H32M0 15.5H32"/></svg>
+    </button>
+    <div class="progreso" aria-hidden="true"><div class="progreso__relleno" id="progreso-relleno"></div></div>
+  </header>
+
+  <main>
+  <article class="relato" id="relato">
+
+    <!-- ============ COMPOSICIÓN 01 — MANZANA Y CUBIERTOS ============ -->
+    <section class="c01" id="c01" aria-label="Portada">
+      <h1 class="titulo">Una corrida de<br>cerco a la moral.</h1>
+      <div class="portada-datos">
+        <p class="lectura">
+          <svg class="lectura__reloj" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.4"/><path d="M8.4 4.9V9L4.3 8.3"/></svg>
+          <span class="solo-lectores">Tiempo de lectura: </span>10 min
+        </p>
+        <p class="autoria">Por María José Clunes</p>
+      </div>
+
+      <div class="escena c01-escena" id="c01-escena">
+        <div class="escenario c01-grafica" role="img"
+             aria-label="Una manzana roja entre un tenedor y un cuchillo de línea punteada. Luego solo queda el cuchillo, que se repite en una fila.">
+          <div class="lienzo c01-mesa" style="--alto:200">
+            <img class="pieza c01-tenedor" id="c01-tenedor" src="assets/01-portada/Recurso%2031.svg" width="24" height="192" alt="" style="--x:51.5; --y:6.2; --w:23.57">
+            <img class="pieza c01-manzana" id="c01-manzana" src="assets/02-privilegio/manzana%20entera%201.png" width="1024" height="931" alt="" style="--x:60.8; --y:-12; --w:244">
+            <img class="pieza c01-cuchillo" id="c01-cuchillo" src="assets/01-portada/Recurso%2030.svg" width="20" height="195" alt="" style="--x:292.8; --y:0; --w:20.32">
+          </div>
+          <!-- Réplicas del cuchillo, de izquierda a derecha, cada 50 px -->
+          <div class="lienzo c01-fila" style="--alto:195">
+            <img class="pieza c01-replica" src="assets/01-portada/Recurso%2030.svg" width="20" height="195" alt="" style="--x:51.6;  --y:0; --w:20.32">
+            <img class="pieza c01-replica" src="assets/01-portada/Recurso%2030.svg" width="20" height="195" alt="" style="--x:101.6; --y:0; --w:20.32">
+            <img class="pieza c01-replica" src="assets/01-portada/Recurso%2030.svg" width="20" height="195" alt="" style="--x:151.6; --y:0; --w:20.32">
+            <img class="pieza c01-replica" src="assets/01-portada/Recurso%2030.svg" width="20" height="195" alt="" style="--x:201.6; --y:0; --w:20.32">
+            <img class="pieza c01-replica" src="assets/01-portada/Recurso%2030.svg" width="20" height="195" alt="" style="--x:251.6; --y:0; --w:20.32">
+            <img class="pieza c01-ultimo"  src="assets/01-portada/Recurso%2030.svg" width="20" height="195" alt="" style="--x:301.6; --y:0; --w:20.32">
+          </div>
+        </div>
+      </div>
+
+      <div class="tras" id="c01-tras">
+      <p class="destacado destacado--morado c01-cita" id="c01-cita">«Primero va el comer, luego va la moral»<br>escribe Bertolt Brecht.</p>
+      <svg class="c01-linea" id="c01-linea" viewBox="0 0 390 74.5" aria-hidden="true"><path class="punteado" id="c01-trazo" d="M26 1V73.3H85.6"/></svg>
+      <p class="texto c01-texto" id="c01-texto">La frase, además de su contundencia, contiene una provocación que todavía incomoda: ¿desde dónde se construye la moral?, ¿quiénes tienen las condiciones materiales para ejercerla?, ¿a quiénes se les exige y a quiénes se les permite transgredirla? Hay una moral que parece olvidar que antes de cualquier principio está la necesidad de vivir. Y que, en nombre de sus valores, termina condenando precisamente a quienes deben resolver materialmente su existencia en condiciones que esa misma sociedad produce.</p>
+      </div>
+    </section>
+
+    <!-- ============ COMPOSICIÓN 02 — MANZANA PARTIDA Y MORDIDA ============ -->
+    <section class="c02" id="c02" aria-label="La moral como privilegio">
+      <p class="texto c02-entrada"><strong>La moral también es una forma de privilegio.</strong></p>
+      <p class="texto c02-intro">No todas las personas cuentan con las mismas condiciones para organizar su vida de acuerdo con los ideales de respetabilidad que la sociedad prescribe.</p>
+
+      <div class="escena c02-escena" id="c02-escena">
+      <div class="escenario">
+      <!-- Versión animada: una sola pareja de manzanas -->
+      <div class="lienzo solo-animada" style="--alto:98" role="img"
+           aria-label="Dos manzanas enteras, una junto a la otra. La izquierda pasa a estar partida por la mitad; la derecha, mordida.">
+        <img class="pieza" id="c02-partida"   src="assets/02-privilegio/manzana%20partida.png"    width="1024" height="931" alt="" style="--x:72.3;  --y:-1.8;  --w:132">
+        <img class="pieza" id="c02-izquierda" src="assets/02-privilegio/manzana%20entera%202.png" width="1024" height="931" alt="" style="--x:68;    --y:-17.3; --w:142">
+        <img class="pieza" id="c02-derecha"   src="assets/02-privilegio/manzana%20entera%201.png" width="1024" height="931" alt="" style="--x:169.3; --y:-10;   --w:151.5">
+        <img class="pieza" id="c02-mordida"   src="assets/02-privilegio/manzana%20mordida.png"    width="1024" height="931" alt="" style="--x:174.6; --y:-12.5; --w:151.5">
+      </div>
+      <!-- Versión estática: los tres estados del wireframe -->
+      <div class="lienzo c02-grafica solo-estatica" style="--alto:314" role="img"
+           aria-label="Dos manzanas enteras, una junto a la otra. La izquierda pasa a estar partida por la mitad; la derecha, mordida.">
+        <!-- Estado 1: entera + entera -->
+        <img class="pieza" loading="lazy" src="assets/02-privilegio/manzana%20entera%202.png" width="1024" height="931" alt="" style="--x:68;    --y:-17.3; --w:142">
+        <img class="pieza" loading="lazy" src="assets/02-privilegio/manzana%20entera%201.png" width="1024" height="931" alt="" style="--x:169.3; --y:-10;   --w:151.5">
+        <!-- Estado 2: partida + entera -->
+        <img class="pieza" loading="lazy" src="assets/02-privilegio/manzana%20partida.png"    width="1024" height="931" alt="" style="--x:67.8;  --y:101.3; --w:132">
+        <img class="pieza" loading="lazy" src="assets/02-privilegio/manzana%20entera%201.png" width="1024" height="931" alt="" style="--x:161.9; --y:95.9;  --w:151.5">
+        <!-- Estado 3: partida + mordida -->
+        <img class="pieza" loading="lazy" src="assets/02-privilegio/manzana%20partida.png"    width="1024" height="931" alt="" style="--x:72.3;  --y:204;   --w:132">
+        <img class="pieza" loading="lazy" src="assets/02-privilegio/manzana%20mordida.png"    width="1024" height="931" alt="" style="--x:168.8; --y:195.2; --w:151.5">
+      </div>
+
+      <p class="texto c02-fragmentos"><span id="c02-fragmento-1">Hay quienes pueden separar el trabajo del deseo, la sexualidad de la economía y la intimidad de la supervivencia,</span> <span id="c02-fragmento-2">mientras otras deben negociar cotidianamente con esas fronteras.</span></p>
+      </div>
+      </div>
+      <div class="tras" id="c02-tras">
+      <p class="texto c02-final" id="c02-final">La exigencia moral suele aparecer allí donde se vuelve necesario juzgar las estrategias ajenas de subsistencia, como si la posibilidad de vivir sin transgredir determinadas convenciones fuera una condición universal y no un privilegio materialmente distribuido.</p>
+      </div>
+    </section>
+
+    <!-- ============ COMPOSICIÓN 03 — PRIMERO HAY QUE COMER ============ -->
+    <section class="c03" id="c03" aria-label="Primero hay que comer">
+      <div class="escena c03-escena" id="c03-escena">
+      <div class="escenario">
+      <p class="destacado destacado--morado c03-cita">Primero hay que comer, decía Brecht. Sin embargo, pareciera que para algunas personas la supervivencia siempre debe rendir examen ante la moral.</p>
+      <svg class="c03-linea" viewBox="0 0 390 155" aria-hidden="true">
+        <path class="punteado" id="c03-trazo" d="M93.3 1H59.3V154"/>
+      </svg>
+      </div>
+      </div>
+      <div class="tras" id="c03-tras">
+      <p class="texto c03-texto"><strong>El trabajo sexual constituye, en este sentido, una corrida de cerco a la moral.</strong> No necesariamente porque quienes lo ejercen se propongan impugnarla, sino porque su existencia desestabiliza algunas de las distinciones sobre las que esta se organiza.</p>
+      </div>
+    </section>
+
+    <!-- ============ COMPOSICIÓN 04 — FRONTERAS ============ -->
+    <!-- Las cuatro filas miden lo mismo: el punteado ocupa el espacio libre entre ambas palabras -->
+    <section class="c04" id="c04" aria-label="Fronteras">
+      <div class="escena c04-escena" id="c04-escena">
+      <div class="escenario">
+      <ul class="fronteras">
+        <li class="frontera destacado destacado--rojo"><span>Sexo</span><svg class="frontera__linea" aria-hidden="true"><line class="punteado" x1=".9" y1="1" x2="100%" y2="1"/></svg><span>Dinero</span></li>
+        <li class="frontera destacado destacado--rojo"><span>Deseo</span><svg class="frontera__linea" aria-hidden="true"><line class="punteado" x1=".9" y1="1" x2="100%" y2="1"/></svg><span>Trabajo</span></li>
+        <li class="frontera destacado destacado--rojo"><span>Intimidad</span><svg class="frontera__linea" aria-hidden="true"><line class="punteado" x1=".9" y1="1" x2="100%" y2="1"/></svg><span>Intercambio</span></li>
+        <li class="frontera destacado destacado--rojo"><span>Placer</span><svg class="frontera__linea" aria-hidden="true"><line class="punteado" x1=".9" y1="1" x2="100%" y2="1"/></svg><span>Supervivencia</span></li>
+      </ul>
+      </div>
+      </div>
+      <div class="tras" id="c04-tras">
+      <p class="texto c04-texto">fronteras que la moral dominante necesita mantener delimitadas para preservar una determinada organización de la sexualidad y de los cuerpos.</p>
+      </div>
+    </section>
+
+    <!-- ============ COMPOSICIÓN 05 — ADÁN Y EVA ============ -->
+    <section class="c05" id="c05" aria-label="Adán y Eva">
+      <div class="escena c05-escena" id="c05-escena">
+      <div class="escenario">
+      <div class="c05-cuadro">
+        <figure class="c05-figura">
+          <div class="lienzo c05-marco" style="--alto:290">
+            <img class="pieza" loading="lazy" src="assets/05-adan-eva/adan%20y%20eva%20tiziano%20byn.png" width="1024" height="931"
+                 alt="Detalle en semitonos de la pintura Adán y Eva: Eva alza el brazo para recibir la manzana en el árbol. La manzana se desprende en un fragmento circular y deja un círculo rojo en su lugar."
+                 style="--x:-26.5; --y:-12.5; --w:463.5">
+            <span class="c05-circulo" id="c05-circulo"></span>
+          </div>
+          <!-- Pie de imagen: mismo formato para todas las imágenes del proyecto -->
+          <figcaption class="credito">
+            <span class="credito__descripcion">Adán y Eva, de Pedro Pablo Rubens (1628-1629), reinterpretación de obra de Tiziano.</span>
+            <span class="credito__fuente">Fuente: Museo Nacional del Prado.</span>
+          </figcaption>
+        </figure>
+        <!-- Fragmento: es la misma pintura vista por una ventana circular, por eso calza exacto. -->
+        <div class="c05-fragmento" id="c05-fragmento">
+          <img class="pieza" loading="lazy" src="assets/05-adan-eva/adan%20y%20eva%20tiziano%20byn.png" width="1024" height="931"
+               alt="Fragmento circular de la pintura con la manzana, desprendido de su lugar." style="--x:-182.3; --y:-114.5; --w:463.5">
+        </div>
+      </div>
+      <!-- El párrafo es parte de la escena: su último estado es pintura + fragmento + texto -->
+      <p class="texto c05-texto" id="c05-texto">El trabajo sexual las desplaza, las vuelve porosas y expone el carácter histórico y político de aquello que suele presentarse como natural, íntimo o innegociable.</p>
+      </div>
+      </div>
+    </section>
+
+    <!-- ============ TRANSICIÓN TEXTUAL (sin animación) ============ -->
+    <section class="transicion-1" aria-label="La sexualidad como necesidad vital">
+      <p class="texto">Hay una cuestión que me interesa particularmente: la sexualidad como necesidad vital. No se trata de reducirla a una necesidad biológica ni de establecer una equivalencia entre sexualidad y supervivencia. Se trata de reconocer que el deseo, el placer, el contacto y las posibilidades de experimentar el cuerpo forman parte de la existencia humana y que, sin embargo, <strong>han sido históricamente administrados mediante prohibiciones, jerarquías y dispositivos de regulación.</strong></p>
+    </section>
+
+    <!-- ============ COMPOSICIÓN 06 — PRIVADO / PÚBLICO ============ -->
+    <section class="c06" id="c06" aria-label="Privado y público">
+      <div class="escena c06-escena" id="c06-escena">
+      <div class="escenario">
+      <!-- Versión animada. Las dos manzanas comparten eje para que la sustitución no salte -->
+      <div class="lienzo solo-animada" style="--alto:133">
+        <p class="palabra destacado destacado--rojo" style="--x:29.5; --y:0">Privado</p>
+        <svg class="pieza" viewBox="0 0 390 80" aria-hidden="true" style="--x:0; --y:29; --w:390">
+          <path class="punteado" id="c06-trazo" d="M50.4 1.4V40.5H327.9V77.6"/>
+        </svg>
+        <img class="pieza" id="c06-entera"  src="assets/06-privado-publico/manzana%20entera%201.png" width="1024" height="931" alt="Una manzana entera sale de lo privado; a mitad de camino aparece mordida y así llega a lo público." style="--x:-33.4; --y:-30.4; --w:67">
+        <img class="pieza" id="c06-mordida" src="assets/06-privado-publico/manzana%20mordida.png"    width="1024" height="931" alt="" style="--x:-31;   --y:-31.5; --w:67">
+        <p class="palabra destacado destacado--rojo" style="--x:296.5; --y:114.5">Público</p>
+      </div>
+      <!-- Versión estática: los dos estados del wireframe -->
+      <div class="solo-estatica">
+      <div class="lienzo c06-grafica" style="--alto:130">
+        <p class="palabra destacado destacado--rojo" style="--x:29.5; --y:0">Privado</p>
+        <svg class="pieza" viewBox="0 0 390 80" aria-hidden="true" style="--x:0; --y:29; --w:390"><path class="punteado" d="M50.4 1.4V40.5H327.9V77.6"/></svg>
+        <img class="pieza" loading="lazy" src="assets/06-privado-publico/manzana%20entera%201.png" width="1024" height="931" alt="Manzana entera a mitad de camino entre lo privado y lo público." style="--x:155.5; --y:37; --w:67">
+        <p class="palabra destacado destacado--rojo" style="--x:296.5; --y:114.5">Público</p>
+      </div>
+      <div class="lienzo c06-grafica c06-grafica--mordida" style="--alto:130">
+        <p class="palabra destacado destacado--rojo" style="--x:29.5; --y:0" aria-hidden="true">Privado</p>
+        <svg class="pieza" viewBox="0 0 390 80" aria-hidden="true" style="--x:0; --y:29; --w:390"><path class="punteado" d="M50.4 1.4V40.5H327.9V77.6"/></svg>
+        <img class="pieza" loading="lazy" src="assets/06-privado-publico/manzana%20mordida.png" width="1024" height="931" alt="La manzana, ahora mordida, camino a lo público." style="--x:158; --y:37; --w:67">
+        <p class="palabra destacado destacado--rojo" style="--x:296.5; --y:114.5" aria-hidden="true">Público</p>
+      </div>
+      </div>
+      </div>
+      </div>
+      <div class="tras" id="c06-tras">
+      <p class="texto c06-texto">La sexualidad parece ser un asunto privado mientras se ajusta a las formas socialmente aceptadas de vivirla; cuando se convierte en trabajo, intercambio o medio de subsistencia, deja de serlo y pasa a constituir un problema público, moral y político.</p>
+      </div>
+    </section>
+
+    <!-- ============ TRANSICIÓN TEXTUAL MORADA ============ -->
+    <section class="transicion-2" aria-label="Por qué incomoda el trabajo sexual">
+      <p class="destacado destacado--morado">Quizás por eso el trabajo sexual incomoda tanto. No porque introduzca el dinero en el sexo —como si el dinero no atravesara tantas otras dimensiones de nuestras relaciones—, sino porque hace visible un intercambio que la sociedad prefiere no reconocer en otras formas.</p>
+    </section>
+
+    <!-- ============ COMPOSICIÓN 07 — BALANZA ============ -->
+    <!-- Reconstruida con los recursos individuales en las coordenadas exactas de balanza-17.svg.
+         Cada parte es un grupo independiente que script.js mueve por separado. -->
+    <section class="c07" id="c07" aria-label="Balanza">
+      <div class="escena c07-escena" id="c07-escena">
+      <div class="escenario">
+      <svg class="c07-balanza" id="c07-balanza" viewBox="22.67 60 563.2 478" role="img" aria-label="Balanza antigua: una manzana mordida en el platillo izquierdo y un saco de dinero en el derecho.">
+        <g id="c07-barra"><image href="assets/07-balanza/barra%20equilibrable%20balanza%20movimiento.png" width="537" height="74" transform="translate(115.399 146.66) scale(.699)"/></g>
+        <g id="c07-base"><image href="assets/07-balanza/base%20vertical.png" width="871" height="885" transform="translate(66 46) scale(.545)"/></g>
+        <g id="c07-plato-derecho">
+          <image href="assets/07-balanza/plato%20derecho%20dinero.png" width="314" height="481" transform="translate(379.037 174.983) scale(.557)"/>
+          <g id="c07-dinero">
+            <!-- silueta del SVG original: tapa la cadena detrás del saco -->
+            <path class="c07-silueta" d="M484.833,330.053c-1.857-3.26.782-6.416-.725-7.971-1.407-1.453-4.147.854-10.145,1.449-6.788.674-8.096-1.803-11.594,0-3,1.546-3.045,3.887-7.246,5.797-2.045.93-2.342.514-4.348,1.449-2.915,1.358-7.016,4.438-6.522,6.522.798,3.361,12.623,2.635,13.043,5.797.214,1.611-2.716,2.937-2.174,5.072.335,1.32,1.73,1.906,1.449,2.898-.113.397-.382.468-1.449,1.449,0,0-.015.014-1.449,1.449-11.963,11.974-15.942,23.188-15.942,23.188-4.519,12.735-.563,20.771-2.898,27.536-.217.627-1.04,2.844,0,4.348.81,1.171,2.381,1.376,2.898,1.449,7.092,1.007,10.186,4.908,23.188,5.797,10.374.709,9.896-1.673,21.739-1.449.589.011,4.915.098,10.145-1.449,2.776-.822,4.461-1.344,5.797-2.898,2.385-2.776,1.877-6.772,1.449-10.145-.555-4.364-1.681-5.482-2.898-10.145-1.388-5.321-.28-5.241-1.449-11.594-1.143-6.207-2.501-14.106-7.246-17.391-.674-.466-2.037-1.236-2.898-2.898-1.352-2.608-.144-4.85-1.449-5.797-1.18-.856-2.509.727-4.348,0-1.981-.783-2.964-3.622-2.898-5.797.076-2.532,1.579-4.293,2.898-5.797,4.172-4.753,8.804-5.203,8.695-7.246-.075-1.412-2.289-1.281-3.623-3.623Z"/>
+            <image href="assets/07-balanza/saco%20dinero.png" width="1024" height="931" transform="translate(406.573 308.314) scale(.119)"/>
+          </g>
+        </g>
+        <g id="c07-plato-izquierdo">
+          <image href="assets/07-balanza/plato%20izquierdo%20manzada.png" width="295" height="475" transform="translate(54.406 164.838) scale(.585)"/>
+          <g id="c07-manzana">
+            <path class="c07-silueta" d="M178.341,389.912c-4.824,15.564-16.87,30.222-26.836,28.545-4.762-.801-9.088-4.124-15.615-3.389-5.031.567-6.815-.498-10.471-.959-2.885-.364-3.696,1.556-11.54-10.047-3.963-5.863-5.945-8.794-6.289-9.433-2.141-3.981-7.063-13.13-6.289-25.156.228-3.544,1.068-16.591,11.006-25.156,2.397-2.066,8.759-7.549,17.295-7.861,4.664-.17,8.843,1.244,12.578-1.572,2.609-1.968,3.75-5.058,4.717-4.717,1.058.375-.344,4.067,1.572,6.289,1.598,1.854,4.537,1.559,6.289,1.572,5.632.041,9.885,3.337,15.722,7.861,9.925,7.692,12.862,27.887,7.861,44.023Z"/>
+            <image href="assets/07-balanza/manzana%20mordida.png" width="1024" height="931" transform="translate(77.594 308.314) scale(.133)"/>
+          </g>
+        </g>
+      </svg>
+      <!-- El texto es parte de la escena: aparece al mismo tiempo que la balanza se inclina -->
+      <div class="c07-texto">
+        <p class="texto" id="c07-parrafo-1">Hay transacciones sexuales legitimadas por <strong>el matrimonio, la pareja, la dependencia económica, la reproducción y las convenciones afectivas</strong> que rara vez son sometidas al mismo escrutinio.</p>
+        <p class="texto" id="c07-parrafo-2">La condena moral no recae, entonces, sobre cualquier relación entre sexualidad y economía, sino sobre determinadas personas, cuerpos y formas de hacer visible esa relación.</p>
+      </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ============ CIERRE DEL RELATO ============ -->
+    <section class="cierre" id="cierre" aria-label="Cierre">
+      <div class="escena cierre-escena" id="cierre-escena">
+      <div class="escenario">
+      <p class="texto cierre-inicio">El problema parece no ser que el sexo tenga un valor económico, sino</p>
+      <p class="destacado destacado--morado cierre-final">
+        <span id="cierre-1">quién lo establece,</span>
+        <span id="cierre-2">quién lo recibe</span>
+        <span id="cierre-3">y bajo qué condiciones puede hacerlo<br> sin perder su reconocimiento social.</span>
+      </p>
+      </div>
+      </div>
+      <div class="tras" id="cierre-tras">
+      <p class="etiqueta-demo">ESTO ES UN FRAGMENTO DEMO</p>
+      </div>
+    </section>
+
+  </article>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <!-- Las secciones aún no existen: van como texto, sin enlaces inventados. -->
+  <footer class="pie">
+    <div class="pie__redes"><p>síguenos</p><p><a href="https://instagram.com/proyectosinverguenzas" target="_blank" rel="noopener">@proyectosinverguenzas</a></p></div>
+    <p class="pie__lema">Nada sobre nosotr_s,<br>sin nosotr_s.</p>
+    <div class="pie__columnas">
+      <div>
+        <h2>CONOCE</h2>
+        <ul><li><a href="../../glosario.html">Glosario Colaborativo</a></li><li>Sobre el proyecto</li><li><a href="mailto:sin.verguenzas.proyecto@gmail.com">Contacto</a></li></ul>
+        <h2>EXPLORA</h2>
+        <ul><li><a href="../entrevistas-callejeras-vol-01/index.html">Imaginarios callejeros</a></li><li><a href="../../escritos.html">Escritos Sin Vergüenza</a></li><li><a href="../../index.html#contralecturas">Contralecturas</a></li></ul>
+      </div>
+      <div>
+        <h2>DUDAS</h2>
+        <ul><li>Preguntas frecuentes.</li><li>Sobre el proyecto.</li><li>Metodología.</li></ul>
+        <h2>MÁS INFORMACIÓN</h2>
+        <ul class="pie__sitios"><li><a href="https://www.sial.cl" target="_blank" rel="noopener">www.sial.cl</a></li><li><a href="https://www.fundacionmargen.cl" target="_blank" rel="noopener">www.fundacionmargen.cl</a></li><li><a href="https://www.redtrasex.org" target="_blank" rel="noopener">www.redtrasex.org</a></li></ul>
+      </div>
+    </div>
+    <p class="pie__correo">Comentarios y colaboraciones, enviar correo a:<br><a href="mailto:sin.verguenzas.proyecto@gmail.com">sin.verguenzas.proyecto@gmail.com</a></p>
+  </footer>
+
+</div>
+<script src="../../js/main.js"></script>
+</body>
+</html>
