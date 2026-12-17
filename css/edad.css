@@ -1,0 +1,16 @@
+/* Verificación de edad (home). Se muestra solo si <html> tiene la clase .edad-pendiente
+   (la pone un script en el <head> de index.html mientras no se haya confirmado en esta sesión). */
+.edad{display:none;position:fixed;inset:0;z-index:100;background:var(--paleta-rojo);color:var(--paleta-crema);
+  place-items:center;padding:var(--pad);text-align:center}
+.edad-pendiente .edad{display:grid}
+.edad-pendiente,.edad-pendiente body{overflow:hidden}
+.edad__caja{width:min(100%,360px);display:grid;gap:24px;justify-items:center}
+.edad__marca{font-weight:700;font-size:1.0625rem}
+.edad__titulo{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(1.5rem,6.5vw,2rem);line-height:1.15}
+.edad__botones{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.edad__btn{background:transparent;color:var(--paleta-crema);border:1.5px solid var(--paleta-crema);border-radius:99px;
+  padding:.65em 1.6em;font:700 .8125rem/1 var(--sans);letter-spacing:.04em;cursor:pointer}
+.edad__btn--si{background:var(--paleta-lila-claro);border-color:var(--paleta-lila-claro);color:var(--paleta-vino)}
+.edad__btn:hover{background:var(--paleta-vino);border-color:var(--paleta-vino);color:var(--paleta-lila-claro)}
+.edad__btn:focus-visible{outline:3px solid var(--paleta-crema);outline-offset:3px}
+.edad__aviso{font-size:.8125rem;line-height:1rem}

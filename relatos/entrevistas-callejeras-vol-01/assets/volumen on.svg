@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Capa_2" data-name="Capa 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32.737 32.737">
+  <defs>
+    <style>
+      .cls-1, .cls-2 {
+        stroke-miterlimit: 10;
+      }
+
+      .cls-1, .cls-2, .cls-3 {
+        stroke: #e84549;
+        stroke-linecap: round;
+        stroke-width: .737px;
+      }
+
+      .cls-1, .cls-3 {
+        fill: none;
+      }
+
+      .cls-2 {
+        fill: #fff;
+      }
+
+      .cls-3 {
+        stroke-linejoin: round;
+      }
+    </style>
+  </defs>
+  <g id="Capa_2-2" data-name="Capa 2">
+    <g>
+      <circle class="cls-2" cx="16.369" cy="16.369" r="16"/>
+      <g>
+        <polygon class="cls-3" points="11.972 19.853 6.972 18.388 6.972 14.606 11.972 13.172 11.972 19.853"/>
+        <g>
+          <path class="cls-1" d="M19.25,10.48c2.366,1.466,3.684,4.102,3.365,6.73-.389,3.209-3.031,4.848-3.365,5.048"/>
+          <path class="cls-1" d="M20.557,7.38c3.611,2.237,5.624,6.261,5.136,10.273-.594,4.898-4.627,7.4-5.136,7.705"/>
+          <path class="cls-1" d="M18.09,13.637c1.097.68,1.709,1.903,1.561,3.122-.181,1.489-1.406,2.249-1.561,2.342"/>
+        </g>
+        <polygon class="cls-3" points="14.972 10.853 11.972 13.172 11.972 19.853 14.972 22.853 14.972 10.853"/>
+      </g>
+    </g>
+  </g>
+</svg>
