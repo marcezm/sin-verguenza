@@ -2,11 +2,6 @@
 <html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>[SIN]VERGÜENZAS · Glosario</title>
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/escritos-final.css"><!DOCTYPE html>
-<html lang="es"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>[SIN]VERGÜENZAS · Glosario</title>
 <link rel="stylesheet" href="css/style.css?v=20261217">
 <link rel="stylesheet" href="css/escritos-final.css?v=20261217">
 <link rel="stylesheet" href="css/glosario.css?v=20261217">
@@ -68,64 +63,4 @@
 
 <div id="app-footer"></div>
 <script src="js/main.js?v=20261217"></script><script src="js/pie.js?v=20261217"></script><script src="js/glosario.js?v=20261217"></script>
-</body></html>
-<link rel="stylesheet" href="css/glosario.css">
-</head>
-<body class="pagina-glosario" data-pagina="glosario.html">
-<div id="app-header"></div>
-<main>
-  <section class="glo-portada">
-    <h1>Glosario</h1>
-    <p class="glo-sub">Selecciona un concepto para ver su definición.</p>
-  </section>
-
-  <!-- CONCEPTOS · cada botón es un punto del mapa.
-       Para mover un concepto cambia --x e --y (en % del recuadro).
-       Para agregar uno: copia un <button> y un <article> con el mismo id (data-def="def-xxx" ↔ id="def-xxx").
-       Si el texto de la etiqueta debe ir a la derecha del punto, agrega la clase glo-punto--der. -->
-  <div class="glo-campo" id="glo-campo">
-    <button class="glo-punto" type="button" data-def="def-prostitucion" style="--x:26.6%;--y:6.7%">
-      <span class="glo-punto__dot"></span><span class="glo-punto__txt">Prostitución</span>
-    </button>
-    <button class="glo-punto" type="button" data-def="def-prostitucion-infantil" style="--x:68.9%;--y:27.1%">
-      <span class="glo-punto__dot"></span><span class="glo-punto__txt">Prostitución infantil</span>
-    </button>
-    <button class="glo-punto" type="button" data-def="def-trabajo-sexual" style="--x:41.5%;--y:52.9%">
-      <span class="glo-punto__dot"></span><span class="glo-punto__txt">Trabajo Sexual</span>
-    </button>
-    <button class="glo-punto glo-punto--der" type="button" data-def="def-trata" style="--x:44.3%;--y:86.3%">
-      <span class="glo-punto__dot"></span><span class="glo-punto__txt">Trata de personas</span>
-    </button>
-  </div>
-
-  <!-- DEFINICIONES · TEXTOS BORRADOR: reemplázalos por las definiciones del glosario colaborativo.
-       Sin JavaScript se ven todas, una bajo otra. -->
-  <section class="glo-defs" id="glo-defs" aria-live="polite">
-    <article class="glo-def" id="def-prostitucion" tabindex="-1">
-      <h2>Prostitución</h2>
-      <p>Término histórico para nombrar el intercambio de servicios sexuales por dinero u otros bienes. Arrastra una carga moral y de estigma: suele usarse desde miradas que lo entienden como una forma de violencia o explotación en sí misma, como los enfoques abolicionistas.</p>
-    </article>
-    <article class="glo-def" id="def-prostitucion-infantil" tabindex="-1">
-      <h2>Prostitución infantil</h2>
-      <p>Explotación sexual de niños, niñas y adolescentes menores de 18 años a cambio de dinero u otros beneficios. Nunca es consentida ni constituye trabajo: es un delito y una grave vulneración de derechos. Muchas organizaciones prefieren hablar de «explotación sexual comercial infantil», porque la palabra «prostitución» sugiere una elección que no existe.</p>
-    </article>
-    <article class="glo-def" id="def-trabajo-sexual" tabindex="-1">
-      <h2>Trabajo Sexual</h2>
-      <p>Término que reconoce el intercambio consentido de servicios sexuales entre personas adultas como una actividad laboral. Fue impulsado por las propias personas trabajadoras sexuales para exigir derechos, protección y dejar de ser definidas desde el estigma. Se distingue de la trata y de la explotación sexual infantil.</p>
-    </article>
-    <article class="glo-def" id="def-trata" tabindex="-1">
-      <h2>Trata de personas</h2>
-      <p>Captación, traslado o acogida de personas mediante engaño, coacción o abuso de su situación de vulnerabilidad, con fines de explotación sexual, laboral u otros. Es un delito y no requiere cruzar fronteras. No es sinónimo de trabajo sexual: la diferencia está en la ausencia de consentimiento libre.</p>
-    </article>
-  </section>
-</main>
-
-<!-- Panel con la definición seleccionada (lo llena glosario.js) -->
-<div class="glo-panel" id="glo-panel" role="region" aria-label="Definición" hidden>
-  <button class="glo-panel__cerrar" type="button" aria-label="Cerrar definición">Cerrar ✕</button>
-  <div class="glo-panel__cuerpo" id="glo-panel-cuerpo"></div>
-</div>
-
-<div id="app-footer"></div>
-<script src="js/main.js"></script><script src="js/pie.js"></script><script src="js/glosario.js"></script>
 </body></html>
