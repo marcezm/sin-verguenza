@@ -2,10 +2,24 @@
 <html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>[SIN]VERGÜENZAS · Inicio</title>
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/home-final.css">
+<link rel="stylesheet" href="css/style.css?v=20261217">
+<link rel="stylesheet" href="css/home-final.css?v=20261219">
+<link rel="stylesheet" href="css/edad.css?v=20261217">
+<script>try{if(sessionStorage.getItem("edad-ok")!=="1")document.documentElement.classList.add("edad-pendiente")}catch(e){document.documentElement.classList.add("edad-pendiente")}</script>
 </head>
 <body data-pagina="index.html">
+<!-- Verificación de edad: se muestra antes de poder hacer scroll (la maneja js/edad.js) -->
+<div class="edad" id="edad" role="dialog" aria-modal="true" aria-labelledby="edad-titulo">
+  <div class="edad__caja">
+    <p class="edad__marca">(+18)</p>
+    <h2 class="edad__titulo" id="edad-titulo">Este sitio habla de sexualidad y trabajo sexual.<br>¿Eres mayor de 18 años?</h2>
+    <div class="edad__botones">
+      <button class="edad__btn edad__btn--si" type="button" id="edad-si">SÍ, TENGO +18</button>
+      <button class="edad__btn" type="button" id="edad-no">NO</button>
+    </div>
+    <p class="edad__aviso" id="edad-aviso" hidden>Este contenido es solo para personas mayores de 18 años.</p>
+  </div>
+</div>
 <div id="app-header"></div>
 <main>
   <section class="hero" id="hero">
@@ -40,19 +54,22 @@
   <section class="explora"><div class="contenedor">
     <h2 class="explora__titulo">Explora</h2>
     <div class="explora__modulo">
-      <h3>¿QUIÉN COMPRA Y QUIÉN VENDE?</h3>
-      <p class="sub">Módulo 01. Entrevistas y escritos</p>
       <div class="tarjetas">
         <article class="tarjeta">
-          <div class="ph" data-label="imagen-imaginarios-placeholder"></div>
-          <h4>Imaginarios callejeros</h4>
-          <p>Explora las respuestas de entrevistas callejeras a través de visualizaciones interactivas. Descubre coincidencias, diferencias y nuevas preguntas.</p>
+          <img class="tarjeta__img" src="assets/images/card-explora.png" alt="">
+          <h4>Imaginarios callejeros.</h4>
+          <p class="tarjeta__modulo">Módulo 01. ¿Quién «compra» y quién «vende»?</p>
+          <p>Recorre las respuestas de las entrevistas callejeras a través de una narrativa visual e interactiva que se despliega a medida que haces scroll. Descubre coincidencias, contradicciones y nuevas preguntas.</p>
           <a class="btn" href="relatos/entrevistas-callejeras-vol-01/index.html">DESCUBRIR RELATOS</a>
         </article>
         <article class="tarjeta">
-          <div class="ph" data-label="imagen-escritos-placeholder"></div>
+          <div class="tarjeta__manzanas" aria-hidden="true">
+            <img src="assets/images/manzana-entera.png" alt="">
+            <img src="assets/images/manzana-partida.png" alt="">
+            <img src="assets/images/manzana-mordida.png" alt="">
+          </div>
           <h4>Escritos sin vergüenza</h4>
-          <p>Reflexiones, experiencias e investigaciones de trabajadorxs sexuales y personas investigadoras aliadas desde una perspectiva pro derechos.</p>
+          <p>Reflexiones, experiencias e investigaciones de trabajadorxs sexuales y personas investigadoras aliadas que cobran vida a través de relatos gráficos e interactivos, desde una perspectiva pro derechos.</p>
           <a class="btn" href="escritos.html">DESCUBRIR RELATOS</a>
         </article>
       </div>
@@ -77,5 +94,5 @@
   </div></section>
 </main>
 <div id="app-footer"></div>
-<script src="js/main.js"></script><script src="js/home.js"></script>
+<script src="js/main.js?v=20261217"></script><script src="js/home.js?v=20261220"></script><script src="js/edad.js?v=20261217"></script>
 </body></html>
